@@ -9,6 +9,7 @@ const navLinks = [
   { label: 'AI Tools', href: '#ai-tools' },
   { label: 'Productivity', href: '#productivity' },
   { label: 'Guides', href: '#guides' },
+  { label: 'Articles', href: '/articles' },
   { label: 'Resources', href: '#resources' },
 ]
 

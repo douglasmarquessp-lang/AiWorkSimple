@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Geist_Mono } from 'next/font/google'
+import { SITE_URL } from '@/lib/site'
 import './globals.css'
 
 const inter = Inter({
@@ -15,8 +16,26 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'AIWorkSimple — Work Smarter. Simplify More. With AI.',
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: 'AIWorkSimple — Work Smarter. Simplify More. With AI.',
+    template: '%s | AIWorkSimple',
+  },
   description: 'Discover the best AI tools, workflows, and productivity strategies to save time, automate repetitive work, and get more done.',
+  openGraph: {
+    title: 'AIWorkSimple — Work Smarter. Simplify More. With AI.',
+    description: 'Discover the best AI tools, workflows, and productivity strategies to save time, automate repetitive work, and get more done.',
+    url: SITE_URL,
+    siteName: 'AIWorkSimple',
+    type: 'website',
+  },
+  twitter: {
+    card: 'summary_large_image',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 }
 
 export const viewport: Viewport = {

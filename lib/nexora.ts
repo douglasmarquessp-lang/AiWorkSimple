@@ -100,11 +100,24 @@ export class NexoraApiError extends Error {
   }
 }
 
-const NEXORA_API_URL = process.env.NEXORA_API_URL;
+const NEXORA_API_PREFIX = '/api/v1';
+
+// Nexora mounts its public routes under /api/v1. Keep the env var as the API
+// base URL without the prefix, but stay compatible if it already ends with
+// "/api/v1": the trailing prefix is stripped here to avoid /api/v1/api/v1.
+const NEXORA_API_URL = (process.env.NEXORA_API_URL ?? '').replace(/\/+$/, '').replace(/\/api\/v1\/?$/, '');
 const NEXORA_API_KEY = process.env.NEXORA_API_KEY;
 const NEXORA_SITE_ID = process.env.NEXT_PUBLIC_NEXORA_SITE_ID;
 
 const NEXORA_FETCH_TIMEOUT_MS = 10_000;
+
+function withApiPrefix(path: string): string {
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  if (normalized.startsWith(NEXORA_API_PREFIX)) {
+    return normalized;
+  }
+  return `${NEXORA_API_PREFIX}${normalized}`;
+}
 
 interface NexoraFetchInit extends RequestInit {
   next?: { revalidate?: number; tags?: string[] };
@@ -205,12 +218,12 @@ export async function getNexoraArticles(options?: {
     params.set('language', options.language);
   }
   const query = params.toString();
-  return nexoraRequest<NexoraArticleListResponse>(`/articles${query ? `?${query}` : ''}`);
+  return nexoraRequest<NexoraArticleListResponse>(withApiPrefix(`/articles${query ? `?${query}` : ''}`));
 }
 
 export async function getNexoraArticleBySlug(slug: string): Promise<NexoraArticle | null> {
   try {
-    return await nexoraRequest<NexoraArticle>(`/articles/${encodeURIComponent(slug)}`);
+    return await nexoraRequest<NexoraArticle>(withApiPrefix(`/articles/${encodeURIComponent(slug)}`));
   } catch (error) {
     if (error instanceof NexoraApiError && error.status === 404) {
       return null;
@@ -220,9 +233,9 @@ export async function getNexoraArticleBySlug(slug: string): Promise<NexoraArticl
 }
 
 export async function getNexoraCategories(): Promise<NexoraCategoryListResponse> {
-  return nexoraRequest<NexoraCategoryListResponse>('/categories');
+  return nexoraRequest<NexoraCategoryListResponse>(withApiPrefix('/categories'));
 }
 
 export async function getNexoraSiteSchema(): Promise<NexoraSiteSchema> {
-  return nexoraRequest<NexoraSiteSchema>('/schema/site');
+  return nexoraRequest<NexoraSiteSchema>(withApiPrefix('/schema/site'));
 }

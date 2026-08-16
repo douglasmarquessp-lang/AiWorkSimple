@@ -50,19 +50,25 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   }
 
   let tags: unknown;
+  let slug: unknown;
   try {
     const body = await request.json();
     tags = (body as { tags?: unknown })?.tags;
+    slug = (body as { slug?: unknown })?.slug;
   } catch {
     return badRequest('Invalid JSON body');
   }
 
   if (!Array.isArray(tags) || tags.length === 0) {
-    return badRequest('Missing "tags" array in request body');
+    if (typeof slug === 'string' && slug.length > 0 && slug.length <= 200) {
+      tags = ['articles'];
+    } else {
+      return badRequest('Missing "tags" array or valid "slug" string in request body');
+    }
   }
 
   const allowed: string[] = [];
-  for (const tag of tags) {
+  for (const tag of tags as unknown[]) {
     if (typeof tag === 'string' && ALLOWED_TAGS.has(tag) && !allowed.includes(tag)) {
       allowed.push(tag);
     }

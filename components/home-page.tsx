@@ -26,23 +26,8 @@ import {
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SiteHeader } from '@/components/site-header'
+import { SiteFooter } from '@/components/site-footer'
 import { DashboardMockup } from '@/components/dashboard-mockup'
-
-// LOGO LOCAL
-function LocalLogo() {
-  return (
-    <span className="inline-flex items-center gap-2">
-      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 2.5 14.4 9l6.6 2.4L14.4 14 12 20.5 9.6 14 3 11.4 9.6 9 12 2.5Z" fill="currentColor" />
-        </svg>
-      </span>
-      <span className="text-lg font-semibold tracking-tight text-foreground">
-        AIWork<span className="text-primary">Simple</span>
-      </span>
-    </span>
-  )
-}
 
 export default function HomePage({ children }: { children?: React.ReactNode }) {
   const [email, setEmail] = useState('')
@@ -52,7 +37,7 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
     <div className="min-h-screen bg-background">
       <SiteHeader />
       
-      <main>
+      <main id="main">
         {/* HERO SECTION */}
         <section id="top" className="relative overflow-hidden">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -245,17 +230,7 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
         </section>
       </main>
 
-      {/* FOOTER */}
-      <footer className="border-t border-border bg-muted/30 py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
-            <LocalLogo />
-            <p className="text-sm text-muted-foreground">
-              &copy; {new Date().getFullYear()} AIWorkSimple.com — All rights reserved.
-            </p>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

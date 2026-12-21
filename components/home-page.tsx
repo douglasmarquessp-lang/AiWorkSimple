@@ -1,6 +1,3 @@
-'use client'
-
-import { useState } from 'react'
 import {
   ArrowRight,
   PlayCircle,
@@ -9,14 +6,8 @@ import {
   Compass,
   Gauge,
   Check,
-  Sparkles,
   Mail,
   ListChecks,
-  BarChart3,
-  Send,
-  Globe,
-  MessageCircle,
-  AtSign,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SiteHeader } from '@/components/site-header'
@@ -24,11 +15,9 @@ import { SiteFooter } from '@/components/site-footer'
 import { DashboardMockup } from '@/components/dashboard-mockup'
 import { ResourceCategoryGrid } from '@/components/resource-category-grid'
 import Link from 'next/link'
+import { NewsletterForm } from '@/components/newsletter-form'
 
 export default function HomePage({ children }: { children?: React.ReactNode }) {
-  const [email, setEmail] = useState('')
-  const [submitted, setSubmitted] = useState(false)
-
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
@@ -54,11 +43,11 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
                   Discover the best AI tools, workflows, and productivity strategies to help you save time, automate repetitive work, and get more done.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Button render={<a href="#ai-tools" />} className="group h-12 rounded-full px-6 text-base">
+                  <Button render={<a href="#ai-tools" />} nativeButton={false} className="group h-12 rounded-full px-6 text-base">
                     Explore AI Tools
                     <ArrowRight className="ml-1 size-4 transition-transform group-hover:translate-x-0.5" />
                   </Button>
-                  <Button render={<a href="#how-it-works" />} variant="outline" className="h-12 rounded-full border-border bg-card px-6 text-base">
+                  <Button render={<a href="#how-it-works" />} nativeButton={false} variant="outline" className="h-12 rounded-full border-border bg-card px-6 text-base">
                     <PlayCircle className="mr-1 size-4" />
                     Learn How AI Can Help
                   </Button>
@@ -79,7 +68,7 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
               {[
                 { icon: Clock, title: 'Save Time', desc: 'Cut hours from your week with smarter tools.' },
                 { icon: Repeat2, title: 'Automate Tasks', desc: 'Let AI handle the busywork for you.' },
-                { icon: Compass, title: 'Better Tools', desc: 'Hand-picked, tested, and reviewed.' },
+                { icon: Compass, title: 'Better Tools', desc: 'Hand-picked and compared side by side.' },
                 { icon: Gauge, title: 'Work Efficiently', desc: 'Do your best work with less friction.' },
               ].map((v) => (
                 <div key={v.title} className="flex items-start gap-3">
@@ -189,25 +178,7 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
               <p className="mx-auto mt-4 max-w-lg text-lg text-primary-foreground/80">
                 Practical AI tools, productivity tips, and strategies delivered to your inbox.
               </p>
-              {submitted ? (
-                <div className="mx-auto mt-8 flex max-w-md items-center justify-center gap-2 rounded-full bg-primary-foreground/15 px-5 py-3 text-sm">
-                  <Check className="size-4" /> You're in! Check your inbox.
-                </div>
-              ) : (
-                <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }} className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row">
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email"
-                    className="h-12 flex-1 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-5 text-sm text-primary-foreground placeholder:text-primary-foreground/60 outline-none"
-                  />
-                  <Button type="submit" size="lg" className="h-12 rounded-full bg-primary-foreground px-7 text-primary">
-                    Join Free
-                  </Button>
-                </form>
-              )}
+              <NewsletterForm source="home" />
             </div>
           </div>
         </section>

@@ -4,12 +4,6 @@ import { useState } from 'react'
 import {
   ArrowRight,
   PlayCircle,
-  PenLine,
-  Zap,
-  Workflow,
-  Megaphone,
-  Search,
-  Palette,
   Clock,
   Repeat2,
   Compass,
@@ -28,6 +22,8 @@ import { Button } from '@/components/ui/button'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { DashboardMockup } from '@/components/dashboard-mockup'
+import { ResourceCategoryGrid } from '@/components/resource-category-grid'
+import Link from 'next/link'
 
 export default function HomePage({ children }: { children?: React.ReactNode }) {
   const [email, setEmail] = useState('')
@@ -109,27 +105,14 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
                 Find the Right AI Tools for the Way You Work
               </h2>
             </div>
-            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                { icon: PenLine, title: 'AI Writing', desc: 'Draft emails, posts, and documents in seconds with tools that match your voice.' },
-                { icon: Zap, title: 'AI Productivity', desc: 'Assistants and copilots that organize your day and keep you focused.' },
-                { icon: Workflow, title: 'AI Automation', desc: 'Connect your apps and automate repetitive workflows end to end.' },
-                { icon: Megaphone, title: 'AI Marketing', desc: 'Generate campaigns, copy, and creative that convert your audience.' },
-                { icon: Search, title: 'AI Research', desc: 'Summarize, analyze, and find answers across mountains of information.' },
-                { icon: Palette, title: 'AI Design', desc: 'Create visuals, mockups, and brand assets without a design team.' },
-              ].map((tool) => (
-                <a key={tool.title} href="#resources" className="group relative flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30">
-                  <span className="flex size-12 items-center justify-center rounded-xl bg-accent text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                    <tool.icon className="size-6" />
-                  </span>
-                  <h3 className="mt-5 text-lg font-semibold text-foreground">{tool.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{tool.desc}</p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-                    Explore Tools <ArrowRight className="size-4" />
-                  </span>
-                </a>
-              ))}
+            <div className="mt-14">
+              <ResourceCategoryGrid />
             </div>
+            <p className="mt-10 text-center">
+              <Link href="/resources" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
+                See all AI tool guides →
+              </Link>
+            </p>
           </div>
         </section>
 
@@ -199,7 +182,7 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
         {children}
 
         {/* NEWSLETTER */}
-        <section id="resources" className="scroll-mt-20 py-10">
+        <section id="newsletter" className="scroll-mt-20 py-10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="relative overflow-hidden rounded-3xl border border-border bg-primary px-6 py-14 text-primary-foreground sm:px-12 text-center">
               <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Get Smarter With AI</h2>

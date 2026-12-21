@@ -20,7 +20,13 @@ const bars = [38, 55, 42, 68, 60, 82, 74]
 
 export function DashboardMockup() {
   return (
-    <div className="relative rounded-2xl border border-border bg-card p-2 shadow-2xl shadow-primary/5 ring-1 ring-black/[0.02]">
+    <figure
+      className="relative rounded-2xl border border-border bg-card p-2 shadow-2xl shadow-primary/5 ring-1 ring-black/[0.02]"
+      aria-label="Illustrative example of an AI productivity dashboard. Names and numbers are fictional."
+    >
+      <span className="absolute -top-3 right-4 z-10 rounded-full border border-border bg-card px-2.5 py-1 text-[11px] font-medium text-muted-foreground shadow-sm">
+        Illustrative example
+      </span>
       <div className="overflow-hidden rounded-xl border border-border bg-background">
         <div className="flex items-center gap-2 border-b border-border bg-muted/50 px-4 py-3">
           <div className="flex gap-1.5">
@@ -30,7 +36,7 @@ export function DashboardMockup() {
           </div>
           <div className="mx-auto flex items-center gap-2 rounded-md border border-border bg-card px-3 py-1 text-xs text-muted-foreground">
             <Search className="size-3" />
-            app.aiworksimple.com
+            example dashboard
           </div>
         </div>
 
@@ -112,6 +118,9 @@ export function DashboardMockup() {
           </div>
         </div>
       </div>
-    </div>
+      <figcaption className="px-2 pb-1 pt-2.5 text-center text-xs text-muted-foreground">
+        Illustrative example only — names and figures are fictional, not real user data.
+      </figcaption>
+    </figure>
   )
 }

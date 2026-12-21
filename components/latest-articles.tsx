@@ -1,18 +1,11 @@
 import Link from 'next/link';
-import type { NexoraArticle } from '@/lib/nexora';
-import { getNexoraArticles } from '@/lib/nexora';
+import { getLatestArticles } from '@/lib/articles';
 import { ArticleCard } from '@/components/article-card';
 
 export async function LatestArticles() {
-  let articles: NexoraArticle[] = [];
-  try {
-    const data = await getNexoraArticles({ limit: 3 });
-    articles = data.articles;
-  } catch {
-    return null;
-  }
+  const articles = await getLatestArticles(3);
 
-  if (!articles || articles.length === 0) {
+  if (articles.length === 0) {
     return null;
   }
 
@@ -28,7 +21,7 @@ export async function LatestArticles() {
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map((article) => (
-            <ArticleCard key={article.id} article={article} />
+            <ArticleCard key={article.key} article={article} />
           ))}
         </div>
 

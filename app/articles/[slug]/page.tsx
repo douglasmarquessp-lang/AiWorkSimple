@@ -3,9 +3,13 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { NexoraArticle } from '@/lib/nexora';
 import { getNexoraArticleBySlug, NexoraApiError } from '@/lib/nexora';
-import { formatDate, SITE_URL } from '@/lib/site';
+import { absoluteUrl, formatDate, SITE_NAME, SITE_URL } from '@/lib/site';
 import { ArticleContent } from '@/components/article-content';
 import { ArticleErrorState } from '@/components/article-error-state';
+import { LocalArticleBody } from '@/components/local-article-body';
+import { getLocalArticle, localArticles } from '@/lib/articles';
+import { readingTime, countWords, type LocalArticle } from '@/lib/local-articles';
+import { pageMetadata } from '@/lib/seo';
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
@@ -50,8 +54,26 @@ function toTwitterCard(value: string | undefined): TwitterCard {
   return 'summary_large_image';
 }
 
+/** Local articles are prerendered; CMS slugs are still rendered on demand. */
+export function generateStaticParams() {
+  return localArticles().map((a) => ({ slug: a.slug }));
+}
+
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
+
+  const local = getLocalArticle(slug);
+  if (local) {
+    return pageMetadata({
+      title: local.metaTitle || local.title,
+      description: local.description,
+      path: `/articles/${local.slug}`,
+      type: 'article',
+      image: local.image,
+      publishedTime: local.publishedAt,
+      modifiedTime: local.updatedAt ?? local.publishedAt,
+    });
+  }
 
   let article: NexoraArticle | null = null;
   try {
@@ -82,14 +104,15 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
       title,
       description,
       url: canonical,
+      siteName: SITE_NAME,
       type: toOgType(article.seo?.og_type),
-      ...(image ? { images: [{ url: image }] } : {}),
+      images: [{ url: image || '/og.png' }],
     },
     twitter: {
       card: toTwitterCard(article.seo?.twitter_card),
       title,
       description,
-      ...(image ? { images: [image] } : {}),
+      images: [image || '/og.png'],
     },
   };
 }
@@ -99,8 +122,86 @@ function jsonLdString(value: string): string {
   return JSON.stringify(value);
 }
 
+function LocalArticleView({ article }: { article: LocalArticle }) {
+  const url = absoluteUrl(`/articles/${article.slug}`);
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: article.title,
+    description: article.description,
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt ?? article.publishedAt,
+    author: { '@type': 'Organization', name: article.author },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') },
+    mainEntityOfPage: url,
+    wordCount: countWords(article.body),
+    ...(article.image ? { image: absoluteUrl(article.image) } : {}),
+  };
+
+  return (
+    <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <header>
+        <span className="w-fit rounded-full border border-primary/20 bg-accent px-3 py-1 text-xs font-medium text-primary">
+          {article.category}
+        </span>
+        <h1 className="mt-4 text-pretty text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
+          {article.title}
+        </h1>
+        <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{article.description}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border pb-6 text-sm text-muted-foreground">
+          <span>{article.author}</span>
+          <span aria-hidden="true">·</span>
+          <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
+          {article.updatedAt && article.updatedAt !== article.publishedAt ? (
+            <span>
+              (updated <time dateTime={article.updatedAt}>{formatDate(article.updatedAt)}</time>)
+            </span>
+          ) : null}
+          <span aria-hidden="true">·</span>
+          <span>{readingTime(article.body)} min read</span>
+        </div>
+      </header>
+
+      {article.image ? (
+        <div className="mt-8 overflow-hidden rounded-2xl border border-border">
+          <img src={article.image} alt="" className="h-auto w-full" />
+        </div>
+      ) : null}
+
+      <div className="mt-8">
+        <LocalArticleBody markdown={article.body} />
+      </div>
+
+      {article.tags.length > 0 ? (
+        <ul className="mt-10 flex flex-wrap gap-2" aria-label="Tags">
+          {article.tags.map((tag) => (
+            <li key={tag} className="rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground">
+              {tag}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
+      <div className="mt-12 border-t border-border pt-8">
+        <Link
+          href="/articles"
+          className="inline-flex h-11 items-center rounded-full border border-border bg-card px-6 text-sm font-medium text-foreground transition-colors hover:bg-muted"
+        >
+          ← All articles
+        </Link>
+      </div>
+    </article>
+  );
+}
+
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
+
+  const local = getLocalArticle(slug);
+  if (local) {
+    return <LocalArticleView article={local} />;
+  }
 
   const result = await getNexoraArticleBySlug(slug).then(
     (article) => ({ ok: true as const, article }),

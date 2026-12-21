@@ -28,7 +28,7 @@ export function ArticleCard({ article, headingLevel = 'h3' }: { article: Article
 
       <div className="flex flex-1 flex-col p-5">
         {article.category ? (
-          <span className="w-fit rounded-full border border-primary/20 bg-accent px-2.5 py-0.5 text-xs font-medium text-primary">
+          <span className="w-fit rounded-full border border-primary/20 bg-accent px-2.5 py-0.5 text-xs font-medium text-accent-foreground">
             {article.category}
           </span>
         ) : null}

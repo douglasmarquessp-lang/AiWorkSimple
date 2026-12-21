@@ -102,7 +102,7 @@ export function NewsletterForm({ source = 'home' }: { source?: string }) {
       <p id={errorId} role="alert" className="mt-3 min-h-5 text-sm font-medium text-primary-foreground">
         {status === 'error' ? error : ''}
       </p>
-      <p className="text-xs text-primary-foreground/75">
+      <p className="text-xs text-primary-foreground">
         No spam. Unsubscribe anytime. See our{' '}
         <Link href="/privacy" className="underline underline-offset-2">
           privacy policy

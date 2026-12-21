@@ -47,9 +47,9 @@ export function SiteFooter() {
         <div className="mt-10 flex flex-col gap-3 border-t border-border pt-6 text-xs leading-relaxed text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {new Date().getFullYear()} AIWorkSimple.com — All rights reserved.</p>
           <p>
-            Some links on this site are affiliate links.{' '}
+            Some links on this site are affiliate links. Read our{' '}
             <Link href="/affiliate-disclosure" className="underline underline-offset-2 hover:text-foreground">
-              Learn more
+              affiliate disclosure
             </Link>
             .
           </p>

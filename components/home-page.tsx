@@ -31,7 +31,7 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
 
           <div className="mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 lg:px-8 lg:pb-24 lg:pt-20">
             <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
-              <div className="animate-fade-up">
+              <div>
                 <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm">
                   <span className="flex size-1.5 rounded-full bg-primary" />
                   AI for Business &amp; Productivity
@@ -159,7 +159,7 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
                 { num: '03', title: 'Simplify', desc: 'Build smarter workflows.' },
               ].map((step) => (
                 <div key={step.num} className="rounded-2xl border border-border bg-card p-8 text-left">
-                  <span className="font-mono text-4xl font-semibold text-primary/20">{step.num}</span>
+                  <span aria-hidden="true" className="font-mono text-4xl font-semibold text-primary">{step.num}</span>
                   <h3 className="mt-4 text-lg font-semibold text-foreground">{step.title}</h3>
                   <p className="mt-2 text-base leading-relaxed text-muted-foreground">{step.desc}</p>
                 </div>
@@ -175,7 +175,7 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="relative overflow-hidden rounded-3xl border border-border bg-primary px-6 py-14 text-primary-foreground sm:px-12 text-center">
               <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Get Smarter With AI</h2>
-              <p className="mx-auto mt-4 max-w-lg text-lg text-primary-foreground/80">
+              <p className="mx-auto mt-4 max-w-lg text-lg text-primary-foreground">
                 Practical AI tools, productivity tips, and strategies delivered to your inbox.
               </p>
               <NewsletterForm source="home" />

@@ -108,22 +108,22 @@ export default async function ResourceCategoryPage({ params }: Props) {
           Quick comparison
         </h2>
         <div className="mt-4 overflow-x-auto rounded-2xl border border-border">
-          <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+          <table className="w-full border-collapse text-left text-sm">
             <thead className="bg-muted/60 text-foreground">
               <tr>
-                <th scope="col" className="px-4 py-3 font-semibold">Tool</th>
-                <th scope="col" className="px-4 py-3 font-semibold">Best for</th>
-                <th scope="col" className="px-4 py-3 font-semibold">Free plan</th>
+                <th scope="col" className="px-3 py-3 font-semibold sm:px-4">Tool</th>
+                <th scope="col" className="px-3 py-3 font-semibold sm:px-4">Best for</th>
+                <th scope="col" className="px-3 py-3 font-semibold sm:px-4">Free plan</th>
               </tr>
             </thead>
             <tbody>
               {category.tools.map((tool) => (
                 <tr key={tool.name} className="border-t border-border align-top">
-                  <th scope="row" className="px-4 py-3 font-medium text-foreground">
+                  <th scope="row" className="px-3 py-3 font-medium sm:px-4 text-foreground">
                     <a href={`#${toolAnchor(tool.name)}`} className="hover:text-primary">{tool.name}</a>
                   </th>
-                  <td className="px-4 py-3 text-muted-foreground">{tool.bestFor}</td>
-                  <td className="px-4 py-3 text-muted-foreground">{tool.freePlan}</td>
+                  <td className="px-3 py-3 text-muted-foreground sm:px-4">{tool.bestFor}</td>
+                  <td className="px-3 py-3 text-muted-foreground sm:px-4">{tool.freePlan}</td>
                 </tr>
               ))}
             </tbody>

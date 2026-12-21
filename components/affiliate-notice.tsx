@@ -18,7 +18,7 @@ export function AffiliateNotice({ className }: { className?: string }) {
         links. If you buy through them we may earn a commission, at no extra cost to you. It never affects what we
         recommend.{' '}
         <Link href="/affiliate-disclosure" className="font-medium text-primary underline underline-offset-2">
-          Learn more
+          Read our affiliate disclosure
         </Link>
       </p>
     </aside>

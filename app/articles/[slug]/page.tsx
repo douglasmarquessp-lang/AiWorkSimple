@@ -142,7 +142,7 @@ function LocalArticleView({ article }: { article: LocalArticle }) {
     <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       <header>
-        <span className="w-fit rounded-full border border-primary/20 bg-accent px-3 py-1 text-xs font-medium text-primary">
+        <span className="w-fit rounded-full border border-primary/20 bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
           {article.category}
         </span>
         <h1 className="mt-4 text-pretty text-3xl font-semibold leading-tight tracking-tight text-foreground sm:text-4xl">
@@ -241,7 +241,7 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
 
       <header>
         {category ? (
-          <span className="w-fit rounded-full border border-primary/20 bg-accent px-3 py-1 text-xs font-medium text-primary">
+          <span className="w-fit rounded-full border border-primary/20 bg-accent px-3 py-1 text-xs font-medium text-accent-foreground">
             {category}
           </span>
         ) : null}

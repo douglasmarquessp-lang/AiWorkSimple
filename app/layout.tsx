@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { Inter, Geist_Mono } from 'next/font/google'
-import { SITE_URL } from '@/lib/site'
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, SITE_URL } from '@/lib/site'
+import { DEFAULT_OG_IMAGE } from '@/lib/seo'
 import './globals.css'
 
 const inter = Inter({
@@ -18,19 +19,26 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'AIWorkSimple — Work Smarter. Simplify More. With AI.',
-    template: '%s | AIWorkSimple',
+    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    template: `%s | ${SITE_NAME}`,
   },
-  description: 'Discover the best AI tools, workflows, and productivity strategies to save time, automate repetitive work, and get more done.',
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'AIWorkSimple — Work Smarter. Simplify More. With AI.',
-    description: 'Discover the best AI tools, workflows, and productivity strategies to save time, automate repetitive work, and get more done.',
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    description: SITE_DESCRIPTION,
     url: SITE_URL,
-    siteName: 'AIWorkSimple',
+    siteName: SITE_NAME,
+    locale: 'en_US',
     type: 'website',
+    images: [{ url: DEFAULT_OG_IMAGE, width: 1200, height: 630, alt: SITE_NAME }],
   },
   twitter: {
     card: 'summary_large_image',
+    title: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    description: SITE_DESCRIPTION,
+    images: [DEFAULT_OG_IMAGE],
   },
   robots: {
     index: true,
@@ -40,7 +48,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: [{ media: '(prefers-color-scheme: light)', color: 'white' }],
+  themeColor: '#ffffff',
 }
 
 export default function RootLayout({

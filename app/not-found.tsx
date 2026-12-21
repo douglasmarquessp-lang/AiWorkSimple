@@ -1,18 +1,16 @@
 import Link from 'next/link';
-import { SiteHeader } from '@/components/site-header';
+import { PageShell } from '@/components/page-shell';
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-background">
-      <SiteHeader />
-
-      <main className="mx-auto flex max-w-7xl flex-col items-center justify-center px-4 py-28 text-center sm:px-6 lg:px-8">
+    <PageShell>
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-center px-4 py-28 text-center sm:px-6 lg:px-8">
         <p className="text-sm font-semibold uppercase tracking-wide text-primary">404 — Page not found</p>
         <h1 className="mt-4 text-pretty text-4xl font-semibold tracking-tight text-foreground sm:text-5xl">
           This page doesn&apos;t exist.
         </h1>
         <p className="mt-4 max-w-md text-base leading-relaxed text-muted-foreground">
-          The article may have been moved or removed. Explore our latest AI and productivity articles instead.
+          The page may have been moved or removed. Explore our latest AI and productivity articles instead.
         </p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <Link
@@ -28,7 +26,7 @@ export default function NotFound() {
             Browse Articles
           </Link>
         </div>
-      </main>
-    </div>
+      </div>
+    </PageShell>
   );
 }

@@ -1,14 +1,15 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
-import { getNexoraArticles, NexoraApiError } from '@/lib/nexora';
+import { getArticlePage } from '@/lib/articles';
 import { ArticleCard } from '@/components/article-card';
-import { ArticleErrorState } from '@/components/article-error-state';
+import { pageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: 'Articles',
   description:
-    'Latest articles about AI tools, workflows, and productivity strategies to help you work smarter with AI.',
-};
+    'Practical articles about AI tools, workflows and productivity strategies to help you work smarter with AI.',
+  path: '/articles',
+});
 
 const PAGE_SIZE = 12;
 
@@ -20,26 +21,9 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
   const params = await searchParams;
   const rawPage = Number.parseInt(params.page ?? '1', 10);
   const page = Number.isFinite(rawPage) && rawPage >= 1 ? rawPage : 1;
-  const offset = (page - 1) * PAGE_SIZE;
 
-  const result = await getNexoraArticles({ limit: PAGE_SIZE, offset }).then(
-    (data) => ({ ok: true as const, data }),
-    (error: unknown) => ({ ok: false as const, error }),
-  );
+  const { items: articles, total } = getArticlePage(page, PAGE_SIZE);
 
-  if (!result.ok) {
-    const message =
-      result.error instanceof NexoraApiError
-        ? result.error.message
-        : 'Something went wrong while fetching articles from the content service.';
-    return (
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <ArticleErrorState message={message} />
-      </div>
-    );
-  }
-
-  const { articles, total } = result.data;
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
   return (
@@ -65,7 +49,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
       ) : (
         <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map((article) => (
-            <ArticleCard key={article.id} article={article} />
+            <ArticleCard key={article.key} article={article} headingLevel="h2" />
           ))}
         </div>
       )}

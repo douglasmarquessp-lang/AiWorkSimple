@@ -4,15 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && prisma db push && next build",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "vitest run",
-    "postinstall": "prisma generate"
+    "test": "vitest run"
   },
   "dependencies": {
     "@base-ui/react": "^1.0.0-alpha.4",
-    "@prisma/client": "^5.10.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^0.468.0",
@@ -29,7 +27,6 @@
     "@types/node": "^20.11.24",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
-    "prisma": "^5.10.0",
     "typescript": "^5.3.3",
     "vitest": "^2.1.9"
   }

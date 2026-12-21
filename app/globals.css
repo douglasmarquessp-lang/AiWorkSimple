@@ -87,6 +87,17 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 .article-body {
   font-size: 1.05rem;
   line-height: 1.75;
@@ -214,7 +225,8 @@
   border: 1px solid var(--border);
   padding: 0.5rem 0.75rem;
   text-align: left;
-  white-space: nowrap;
+  white-space: normal;
+  min-width: 8rem;
 }
 
 .article-body thead th {

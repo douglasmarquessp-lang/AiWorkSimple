@@ -1,58 +1,28 @@
-'use client'
-
-import { useState } from 'react'
 import {
   ArrowRight,
   PlayCircle,
-  PenLine,
-  Zap,
-  Workflow,
-  Megaphone,
-  Search,
-  Palette,
   Clock,
   Repeat2,
   Compass,
   Gauge,
   Check,
-  Sparkles,
   Mail,
   ListChecks,
-  BarChart3,
-  Send,
-  Globe,
-  MessageCircle,
-  AtSign,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { SiteHeader } from '@/components/site-header'
+import { SiteFooter } from '@/components/site-footer'
 import { DashboardMockup } from '@/components/dashboard-mockup'
-
-// LOGO LOCAL
-function LocalLogo() {
-  return (
-    <span className="inline-flex items-center gap-2">
-      <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 2.5 14.4 9l6.6 2.4L14.4 14 12 20.5 9.6 14 3 11.4 9.6 9 12 2.5Z" fill="currentColor" />
-        </svg>
-      </span>
-      <span className="text-lg font-semibold tracking-tight text-foreground">
-        AIWork<span className="text-primary">Simple</span>
-      </span>
-    </span>
-  )
-}
+import { ResourceCategoryGrid } from '@/components/resource-category-grid'
+import Link from 'next/link'
+import { NewsletterForm } from '@/components/newsletter-form'
 
 export default function HomePage({ children }: { children?: React.ReactNode }) {
-  const [email, setEmail] = useState('')
-  const [submitted, setSubmitted] = useState(false)
-
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
       
-      <main>
+      <main id="main">
         {/* HERO SECTION */}
         <section id="top" className="relative overflow-hidden">
           <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
@@ -61,7 +31,7 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
 
           <div className="mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 lg:px-8 lg:pb-24 lg:pt-20">
             <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
-              <div className="animate-fade-up">
+              <div>
                 <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm">
                   <span className="flex size-1.5 rounded-full bg-primary" />
                   AI for Business &amp; Productivity
@@ -73,11 +43,11 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
                   Discover the best AI tools, workflows, and productivity strategies to help you save time, automate repetitive work, and get more done.
                 </p>
                 <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Button render={<a href="#ai-tools" />} className="group h-12 rounded-full px-6 text-base">
+                  <Button render={<a href="#ai-tools" />} nativeButton={false} className="group h-12 rounded-full px-6 text-base">
                     Explore AI Tools
                     <ArrowRight className="ml-1 size-4 transition-transform group-hover:translate-x-0.5" />
                   </Button>
-                  <Button render={<a href="#how-it-works" />} variant="outline" className="h-12 rounded-full border-border bg-card px-6 text-base">
+                  <Button render={<a href="#how-it-works" />} nativeButton={false} variant="outline" className="h-12 rounded-full border-border bg-card px-6 text-base">
                     <PlayCircle className="mr-1 size-4" />
                     Learn How AI Can Help
                   </Button>
@@ -98,7 +68,7 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
               {[
                 { icon: Clock, title: 'Save Time', desc: 'Cut hours from your week with smarter tools.' },
                 { icon: Repeat2, title: 'Automate Tasks', desc: 'Let AI handle the busywork for you.' },
-                { icon: Compass, title: 'Better Tools', desc: 'Hand-picked, tested, and reviewed.' },
+                { icon: Compass, title: 'Better Tools', desc: 'Hand-picked and compared side by side.' },
                 { icon: Gauge, title: 'Work Efficiently', desc: 'Do your best work with less friction.' },
               ].map((v) => (
                 <div key={v.title} className="flex items-start gap-3">
@@ -124,27 +94,14 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
                 Find the Right AI Tools for the Way You Work
               </h2>
             </div>
-            <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-              {[
-                { icon: PenLine, title: 'AI Writing', desc: 'Draft emails, posts, and documents in seconds with tools that match your voice.' },
-                { icon: Zap, title: 'AI Productivity', desc: 'Assistants and copilots that organize your day and keep you focused.' },
-                { icon: Workflow, title: 'AI Automation', desc: 'Connect your apps and automate repetitive workflows end to end.' },
-                { icon: Megaphone, title: 'AI Marketing', desc: 'Generate campaigns, copy, and creative that convert your audience.' },
-                { icon: Search, title: 'AI Research', desc: 'Summarize, analyze, and find answers across mountains of information.' },
-                { icon: Palette, title: 'AI Design', desc: 'Create visuals, mockups, and brand assets without a design team.' },
-              ].map((tool) => (
-                <a key={tool.title} href="#resources" className="group relative flex flex-col rounded-2xl border border-border bg-card p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30">
-                  <span className="flex size-12 items-center justify-center rounded-xl bg-accent text-primary transition-colors group-hover:bg-primary group-hover:text-primary-foreground">
-                    <tool.icon className="size-6" />
-                  </span>
-                  <h3 className="mt-5 text-lg font-semibold text-foreground">{tool.title}</h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{tool.desc}</p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-primary">
-                    Explore Tools <ArrowRight className="size-4" />
-                  </span>
-                </a>
-              ))}
+            <div className="mt-14">
+              <ResourceCategoryGrid />
             </div>
+            <p className="mt-10 text-center">
+              <Link href="/resources" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
+                See all AI tool guides →
+              </Link>
+            </p>
           </div>
         </section>
 
@@ -202,7 +159,7 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
                 { num: '03', title: 'Simplify', desc: 'Build smarter workflows.' },
               ].map((step) => (
                 <div key={step.num} className="rounded-2xl border border-border bg-card p-8 text-left">
-                  <span className="font-mono text-4xl font-semibold text-primary/20">{step.num}</span>
+                  <span aria-hidden="true" className="font-mono text-4xl font-semibold text-primary">{step.num}</span>
                   <h3 className="mt-4 text-lg font-semibold text-foreground">{step.title}</h3>
                   <p className="mt-2 text-base leading-relaxed text-muted-foreground">{step.desc}</p>
                 </div>
@@ -214,48 +171,20 @@ export default function HomePage({ children }: { children?: React.ReactNode }) {
         {children}
 
         {/* NEWSLETTER */}
-        <section id="resources" className="scroll-mt-20 py-10">
+        <section id="newsletter" className="scroll-mt-20 py-10">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <div className="relative overflow-hidden rounded-3xl border border-border bg-primary px-6 py-14 text-primary-foreground sm:px-12 text-center">
               <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Get Smarter With AI</h2>
-              <p className="mx-auto mt-4 max-w-lg text-lg text-primary-foreground/80">
+              <p className="mx-auto mt-4 max-w-lg text-lg text-primary-foreground">
                 Practical AI tools, productivity tips, and strategies delivered to your inbox.
               </p>
-              {submitted ? (
-                <div className="mx-auto mt-8 flex max-w-md items-center justify-center gap-2 rounded-full bg-primary-foreground/15 px-5 py-3 text-sm">
-                  <Check className="size-4" /> You're in! Check your inbox.
-                </div>
-              ) : (
-                <form onSubmit={(e) => { e.preventDefault(); setSubmitted(true); }} className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row">
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email"
-                    className="h-12 flex-1 rounded-full border border-primary-foreground/20 bg-primary-foreground/10 px-5 text-sm text-primary-foreground placeholder:text-primary-foreground/60 outline-none"
-                  />
-                  <Button type="submit" size="lg" className="h-12 rounded-full bg-primary-foreground px-7 text-primary">
-                    Join Free
-                  </Button>
-                </form>
-              )}
+              <NewsletterForm source="home" />
             </div>
           </div>
         </section>
       </main>
 
-      {/* FOOTER */}
-      <footer className="border-t border-border bg-muted/30 py-14">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col items-center justify-between gap-4 border-t border-border pt-8 sm:flex-row">
-            <LocalLogo />
-            <p className="text-sm text-muted-foreground">
-              &copy; {new Date().getFullYear()} AIWorkSimple.com — All rights reserved.
-            </p>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   )
 }

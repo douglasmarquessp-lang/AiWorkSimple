@@ -2,8 +2,8 @@ import Link from 'next/link';
 import { getLatestArticles } from '@/lib/articles';
 import { ArticleCard } from '@/components/article-card';
 
-export async function LatestArticles() {
-  const articles = await getLatestArticles(3);
+export function LatestArticles() {
+  const articles = getLatestArticles(3);
 
   if (articles.length === 0) {
     return null;

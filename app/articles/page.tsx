@@ -2,7 +2,6 @@ import Link from 'next/link';
 import type { Metadata } from 'next';
 import { getArticlePage } from '@/lib/articles';
 import { ArticleCard } from '@/components/article-card';
-import { ArticleErrorState } from '@/components/article-error-state';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -22,17 +21,8 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
   const params = await searchParams;
   const rawPage = Number.parseInt(params.page ?? '1', 10);
   const page = Number.isFinite(rawPage) && rawPage >= 1 ? rawPage : 1;
-  const offset = (page - 1) * PAGE_SIZE;
 
-  const { items: articles, total, cmsError } = await getArticlePage(page, PAGE_SIZE);
-
-  if (articles.length === 0 && cmsError) {
-    return (
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-        <ArticleErrorState message={cmsError} />
-      </div>
-    );
-  }
+  const { items: articles, total } = getArticlePage(page, PAGE_SIZE);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 

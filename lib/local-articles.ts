@@ -1,8 +1,6 @@
 /**
- * Editorial articles stored in the repository (content/articles/*.ts).
- *
- * They are merged with articles from the Nexora CMS on /articles, the home
- * page and the sitemap. A local article wins if both sources share a slug.
+ * Articles stored in the repository (content/articles/*.ts). They power
+ * /articles, /articles/[slug], the home page "latest articles" and the sitemap.
  *
  * To add an article: create content/articles/<slug>.ts exporting a
  * LocalArticle, then register it in content/articles/index.ts.

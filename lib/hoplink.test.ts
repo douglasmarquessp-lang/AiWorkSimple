@@ -40,3 +40,17 @@ describe('isValidHoplink', () => {
     expect(isValidHoplink('not a url')).toBe(false);
   });
 });
+
+describe('ClickBank hoplink with tid', () => {
+  const hop = 'https://YOUR_NICKNAME.BLUEFX01.hop.clickbank.net';
+
+  it('appends a sanitised tid to a bare ClickBank hoplink', () => {
+    expect(buildHoplink(hop, 'fb_reels-01')).toBe('https://your_nickname.bluefx01.hop.clickbank.net/?tid=fb_reels-01');
+  });
+
+  it('drops characters that could inject extra parameters', () => {
+    const out = new URL(buildHoplink(hop, 'a&cbpage=evil'));
+    expect(out.searchParams.get('tid')).toBe('acbpageevil');
+    expect(out.searchParams.has('cbpage')).toBe(false);
+  });
+});

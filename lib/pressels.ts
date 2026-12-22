@@ -84,21 +84,21 @@ Describe the product honestly in two or three short paragraphs: what problem it 
     ctaLabel: 'See the current price & what’s included',
     highlights: [
       'Lifetime access to 20+ AI video and marketing tools, according to the vendor',
-      '5,000 credits that do not expire, with optional recharge packs from $9.99',
+      '5,000 credits that do not expire (described by the vendor as enough for about 100 video ads), with optional recharge packs from $9.99',
       'One payment for the toolset instead of a separate subscription for each app',
       '30-day money-back guarantee (requested through the vendor’s support)',
     ],
     body: `
 ## What is AI Media Machine?
 
-AI Media Machine (sold as the AI Super Bundle) is a collection of AI tools for creating video and marketing content, sold by BlueFX. The vendor describes it as a bundle that includes tools for ad-style and UGC-style videos, among other things. Instead of subscribing to several separate apps, you pay once for access to the toolset and use a pool of credits to generate content.
+AI Media Machine (sold as the AI Super Bundle) is a collection of AI tools for creating video and marketing content, sold by BlueFX. Tools named on the vendor’s page include a script-to-video generator, AI avatars, an AI voiceover studio, a music maker, a thumbnail maker, an AI cinematographer and an ebook writer, among others. Instead of subscribing to several separate apps, you pay once for access to the toolset and use a pool of credits to generate content.
 
 The vendor’s page highlights 12 of the 20+ tools it says are included. Details can change, so check the official page for the current list.
 
 ## How the credits work
 
 - The bundle comes with 5,000 credits that, according to the vendor, never expire.
-- Some tools have monthly usage quotas, while others are described as unlimited. It is worth checking which limit applies to the tools you care about.
+- Some tools have monthly usage quotas, while others are described as unlimited. Examples of the caps listed on the vendor’s page: about 100 AI Cinematographer videos, 20 avatar videos and 50 thumbnails. Check which limit applies to the tools you care about.
 - Extra credit packs are available, starting at $9.99.
 
 Before you buy, write down the two or three tools you would actually use and check their limits on the official page.
@@ -114,6 +114,7 @@ Before you buy, write down the two or three tools you would actually use and che
 
 - **Price.** At the time of writing the offer was shown at around $297. The vendor also displays a higher “regular” price, so judge it by what you would actually pay today, and confirm the current price on the official page.
 - **Credits are finite.** Heavy use may mean buying recharge packs.
+- **Extra offers at checkout.** The funnel includes optional add-ons (order bumps reported at $67 and $37, and a $99 upsell). Read each one carefully before adding anything to your cart.
 - **Mixed limits.** “Unlimited” on some tools and monthly caps on others can be confusing, so read the details.
 - **Output quality varies.** AI-generated video depends on your prompts and your use case. Try it on a real project early in the refund window.
 - **More tools is not always better.** A bundle only pays off if you use several of the tools regularly.
@@ -136,7 +137,7 @@ A simple way to decide: add up what you currently pay, or would pay, for separat
       'Anyone not willing to spend time learning the tools',
     ],
     disclaimer:
-      'We have not tested every tool in this bundle. Details come from the vendor’s own information and may change, so check the official page for the current price, included tools and refund terms. Results vary and depend on how you use the tools.',
+      'BlueFX does not own or operate this website and is not responsible for its contents. We have not tested every tool in this bundle. Details come from the vendor’s own information and may change, so check the official page for the current price, included tools and refund terms. Results vary and depend on how you use the tools.',
   },
 ];
 

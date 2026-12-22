@@ -69,6 +69,75 @@ Describe the product honestly in two or three short paragraphs: what problem it 
     notFor: ['People looking for a guaranteed result', 'Anyone who needs a feature it does not have'],
     disclaimer: 'Individual results vary. Check the vendor’s terms and refund policy before you buy.',
   },
+  {
+    slug: 'ai-media-machine',
+    // Keep as a draft until the real hoplink below is pasted in. Then set draft to false (or remove it).
+    draft: true,
+    productName: 'AI Media Machine',
+    headline: 'AI Media Machine Review: 20+ AI Video & Marketing Tools for a One-Time Price?',
+    subheadline:
+      'An independent look at what the bundle includes, how the credits work, what it costs and who it actually suits.',
+    description:
+      'Independent look at AI Media Machine (AI Super Bundle): included tools, credits, pricing, pros, limitations and who should skip it.',
+    // TODO: replace with your own ClickBank hoplink (Get Affiliate Link). The tid is added automatically.
+    hoplink: 'https://YOUR_NICKNAME.BLUEFX01.hop.clickbank.net',
+    ctaLabel: 'See the current price & what’s included',
+    highlights: [
+      'Lifetime access to 20+ AI video and marketing tools, according to the vendor',
+      '5,000 credits that do not expire, with optional recharge packs from $9.99',
+      'One payment for the toolset instead of a separate subscription for each app',
+      '30-day money-back guarantee (requested through the vendor’s support)',
+    ],
+    body: `
+## What is AI Media Machine?
+
+AI Media Machine (sold as the AI Super Bundle) is a collection of AI tools for creating video and marketing content, sold by BlueFX. The vendor describes it as a bundle that includes tools for ad-style and UGC-style videos, among other things. Instead of subscribing to several separate apps, you pay once for access to the toolset and use a pool of credits to generate content.
+
+The vendor’s page highlights 12 of the 20+ tools it says are included. Details can change, so check the official page for the current list.
+
+## How the credits work
+
+- The bundle comes with 5,000 credits that, according to the vendor, never expire.
+- Some tools have monthly usage quotas, while others are described as unlimited. It is worth checking which limit applies to the tools you care about.
+- Extra credit packs are available, starting at $9.99.
+
+Before you buy, write down the two or three tools you would actually use and check their limits on the official page.
+
+## What we like
+
+- **One payment for the toolset.** If you would otherwise pay for several separate AI apps, a single purchase can be simpler to manage.
+- **Variety under one roof.** Video, creative and marketing tools in one place makes it easier to try different formats.
+- **Credits that do not expire.** You can use them at your own pace.
+- **A refund window.** The vendor offers a 30-day money-back guarantee.
+
+## What to keep in mind
+
+- **Price.** At the time of writing the offer was shown at around $297. The vendor also displays a higher “regular” price, so judge it by what you would actually pay today, and confirm the current price on the official page.
+- **Credits are finite.** Heavy use may mean buying recharge packs.
+- **Mixed limits.** “Unlimited” on some tools and monthly caps on others can be confusing, so read the details.
+- **Output quality varies.** AI-generated video depends on your prompts and your use case. Try it on a real project early in the refund window.
+- **More tools is not always better.** A bundle only pays off if you use several of the tools regularly.
+
+## Is it worth it?
+
+A simple way to decide: add up what you currently pay, or would pay, for separate tools, then compare with the one-time price and the credit limits. If you make video or marketing content often and would use several tools, a bundle can make sense. If you only need one specific tool, a dedicated app may fit better.
+
+## Before you buy
+
+1. Confirm the current price and the list of included tools on the official page.
+2. Read the refund terms.
+3. Check the credit and quota limits for the tools you need.
+4. Plan to test it early, so you can still request a refund if it is not for you.
+`,
+    notFor: [
+      'Anyone who only needs one specific tool or a one-off video',
+      'People expecting income or guaranteed results: this is software, not a business plan',
+      'Anyone who prefers a monthly plan to a larger upfront payment',
+      'Anyone not willing to spend time learning the tools',
+    ],
+    disclaimer:
+      'We have not tested every tool in this bundle. Details come from the vendor’s own information and may change, so check the official page for the current price, included tools and refund terms. Results vary and depend on how you use the tools.',
+  },
 ];
 
 export function getPressel(slug: string): Pressel | undefined {

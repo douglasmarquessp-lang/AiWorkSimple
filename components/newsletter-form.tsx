@@ -53,7 +53,7 @@ export function NewsletterForm({ source = 'home' }: { source?: string }) {
         className="mx-auto mt-8 flex max-w-md items-center justify-center gap-2 rounded-2xl bg-primary-foreground/15 px-5 py-4 text-sm"
       >
         <Check className="size-4 shrink-0" aria-hidden="true" />
-        <span>You're subscribed! Watch your inbox for our next email.</span>
+        <span>You&apos;re subscribed! Watch your inbox for our next email.</span>
       </div>
     )
   }

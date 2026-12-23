@@ -344,6 +344,10 @@ export function getPressel(slug: string): Pressel | undefined {
 }
 
 export function visiblePressels(): Pressel[] {
-  const isProd = process.env.NODE_ENV === 'production' && process.env.SHOW_DRAFT_PRESSELS !== 'true';
+  // Drafts stay hidden in production builds, but are visible in Vercel preview deployments for review.
+  const isProd =
+    process.env.NODE_ENV === 'production' &&
+    process.env.SHOW_DRAFT_PRESSELS !== 'true' &&
+    process.env.VERCEL_ENV !== 'preview';
   return PRESSELS.filter((p) => !(isProd && p.draft));
 }

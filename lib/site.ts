@@ -7,6 +7,9 @@ export const SITE_TAGLINE = 'Work Smarter. Simplify More. With AI.';
 export const SITE_DESCRIPTION =
   'Discover the best AI tools, workflows, and productivity strategies to save time, automate repetitive work, and get more done.';
 
+/** Person responsible for the site, shown on About, Contact and in the footer. */
+export const SITE_OWNER = 'Douglas Marques';
+
 /** Public contact address shown on the Contact, Privacy and Terms pages. */
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'contact@aiworksimple.com';
 

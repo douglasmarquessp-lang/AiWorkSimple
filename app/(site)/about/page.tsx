@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPage } from '@/components/legal-page';
 import { pageMetadata } from '@/lib/seo';
+import { SITE_OWNER } from '@/lib/site';
 
 export const metadata: Metadata = pageMetadata({
   title: 'About',
@@ -24,6 +25,12 @@ export default function AboutPage() {
         explanation of what a tool does, who it is for, what it costs to get started and where it falls short.
       </p>
       <p>That is what we try to publish. Our goal is to help you work a little smarter, not to sell you a miracle.</p>
+
+      <h2>Who runs this site</h2>
+      <p>
+        AIWorkSimple is an independent website run by <strong>{SITE_OWNER}</strong>, who is responsible for everything
+        published here.
+      </p>
 
       <h2>What we publish</h2>
       <ul>

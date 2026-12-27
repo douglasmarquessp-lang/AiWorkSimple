@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPage } from '@/components/legal-page';
-import { CONTACT_EMAIL } from '@/lib/site';
+import { CONTACT_EMAIL, SITE_OWNER } from '@/lib/site';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
@@ -18,6 +18,8 @@ export default function ContactPage() {
       intro="We read every message. The fastest way to reach us is by email."
     >
       <div className="my-8 rounded-2xl border border-border bg-card p-6">
+        <p className="text-sm text-muted-foreground">Responsible for this site</p>
+        <p className="mb-5 mt-1 text-xl font-semibold text-foreground">{SITE_OWNER}</p>
         <p className="text-sm text-muted-foreground">Email</p>
         <a
           href={`mailto:${CONTACT_EMAIL}`}

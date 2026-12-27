@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { SiteLogo } from '@/components/site-logo';
-import { LEGAL_NAV, MAIN_NAV } from '@/lib/site';
+import { LEGAL_NAV, MAIN_NAV, SITE_OWNER } from '@/lib/site';
 
 export function SiteFooter() {
   return (
@@ -14,6 +14,7 @@ export function SiteFooter() {
             <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
               Independent guides and comparisons of AI tools for everyday work.
             </p>
+            <p className="mt-2 text-sm text-muted-foreground">Run by {SITE_OWNER}.</p>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:gap-16">

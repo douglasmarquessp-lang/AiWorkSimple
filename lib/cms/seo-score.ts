@@ -86,11 +86,11 @@ export function scoreArticle(a: LocalArticle): SeoResult {
       title: 'Imagem com descrição', help: 'Ajuda o Google e quem não enxerga.',
     },
     {
-      id: 'price-date', points: 5, ok: !hasPrices || priceDate,
+      id: 'price-date', points: 5, ok: words > 0 && (!hasPrices || priceDate),
       title: 'Data dos preços', help: 'Escreva, por exemplo: Prices checked December 30, 2026.',
     },
     {
-      id: 'spelling', points: 5, ok: !british,
+      id: 'spelling', points: 5, ok: words > 0 && !british,
       title: 'Grafia americana', help: british ? `Troque "${british}" pela grafia dos EUA.` : 'Tudo certo.',
     },
   ];

@@ -14,13 +14,23 @@ export const SITE_OWNER = 'Douglas Marques';
 export const CONTACT_EMAIL = process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? 'contact@aiworksimple.com';
 
 /** Date the legal pages were last revised (ISO). Update whenever their text changes. */
-export const LEGAL_LAST_UPDATED = '2026-12-21';
+export const LEGAL_LAST_UPDATED = '2026-12-30';
 
 export const MAIN_NAV = [
   { label: 'AI Tools', href: '/#ai-tools' },
   { label: 'Resources', href: '/resources' },
   { label: 'Articles', href: '/articles' },
   { label: 'About', href: '/about' },
+] as const;
+
+/** Task shortcuts in the menu. Must match RESOURCE_CATEGORIES (checked in lib/site.test.ts). */
+export const TASK_NAV = [
+  { label: 'Writing', slug: 'ai-writing' },
+  { label: 'Productivity', slug: 'ai-productivity' },
+  { label: 'Automation', slug: 'ai-automation' },
+  { label: 'Marketing', slug: 'ai-marketing' },
+  { label: 'Research', slug: 'ai-research' },
+  { label: 'Design', slug: 'ai-design' },
 ] as const;
 
 export const LEGAL_NAV = [

@@ -7,6 +7,7 @@ import { ResourceIcon } from '@/components/resource-icon';
 import { RESOURCE_CATEGORIES, getResourceCategory, toolLink } from '@/lib/resources';
 import { pageMetadata } from '@/lib/seo';
 import { absoluteUrl, formatDate } from '@/lib/site';
+import { toolAnchor } from '@/lib/tool-finder';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -29,10 +30,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     type: 'article',
     modifiedTime: category.lastReviewed,
   });
-}
-
-function toolAnchor(name: string) {
-  return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
 export default async function ResourceCategoryPage({ params }: Props) {

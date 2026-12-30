@@ -4,7 +4,7 @@ import { LEGAL_NAV, MAIN_NAV, SITE_OWNER } from '@/lib/site';
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border bg-muted/30 py-12">
+    <footer className="border-t border-border bg-muted/30 pb-28 pt-12 md:pb-12">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-8 md:flex-row md:items-start md:justify-between">
           <div className="max-w-sm">

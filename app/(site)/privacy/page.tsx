@@ -71,6 +71,11 @@ export default function PrivacyPage() {
         infrastructure for security and performance. If we add optional cookies (for example, analytics that require
         consent in your region), we will ask for your consent first where the law requires it.
       </p>
+      <p>
+        If you save tools or switch between light and dark mode, those choices are stored only in your own browser
+        (local storage) so the site can remember them. They are not sent to us, and clearing your browser data removes
+        them.
+      </p>
 
       <h2>5. Affiliate links and third-party websites</h2>
       <p>

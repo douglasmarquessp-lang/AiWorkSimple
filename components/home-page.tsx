@@ -1,187 +1,56 @@
-import {
-  ArrowRight,
-  PlayCircle,
-  Clock,
-  Repeat2,
-  Compass,
-  Gauge,
-  Check,
-  Mail,
-  ListChecks,
-} from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import Link from 'next/link'
 import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
-import { DashboardMockup } from '@/components/dashboard-mockup'
-import { ResourceCategoryGrid } from '@/components/resource-category-grid'
-import Link from 'next/link'
-import { NewsletterForm } from '@/components/newsletter-form'
+import { ToolFinder } from '@/components/tool-finder'
+import { RESOURCE_CATEGORIES, getResourceCategory } from '@/lib/resources'
+import { buildFinderTasks } from '@/lib/tool-finder'
+
+const FEATURED = ['ChatGPT', 'Claude']
 
 export default function HomePage({ children }: { children?: React.ReactNode }) {
+  const writing = getResourceCategory('ai-writing')
+  const featured = writing?.tools.filter((tool) => FEATURED.includes(tool.name)) ?? []
+
   return (
     <div className="min-h-screen bg-background">
       <SiteHeader />
-      
+
       <main id="main">
-        {/* HERO SECTION */}
-        <section id="top" className="relative overflow-hidden">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-            <div className="absolute left-1/2 top-[-10%] h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-primary/10 blur-3xl" />
-          </div>
-
-          <div className="mx-auto max-w-7xl px-4 pb-16 pt-14 sm:px-6 lg:px-8 lg:pb-24 lg:pt-20">
-            <div className="grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-10">
-              <div>
-                <span className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground shadow-sm">
-                  <span className="flex size-1.5 rounded-full bg-primary" />
-                  AI for Business &amp; Productivity
-                </span>
-                <h1 className="mt-5 text-pretty text-4xl font-semibold leading-[1.05] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
-                  Work Smarter.<br />Simplify More.<br /><span className="text-primary">With AI.</span>
-                </h1>
-                <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted-foreground">
-                  Discover the best AI tools, workflows, and productivity strategies to help you save time, automate repetitive work, and get more done.
-                </p>
-                <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                  <Button render={<a href="#ai-tools" />} nativeButton={false} className="group h-12 rounded-full px-6 text-base">
-                    Explore AI Tools
-                    <ArrowRight className="ml-1 size-4 transition-transform group-hover:translate-x-0.5" />
-                  </Button>
-                  <Button render={<a href="#how-it-works" />} nativeButton={false} variant="outline" className="h-12 rounded-full border-border bg-card px-6 text-base">
-                    <PlayCircle className="mr-1 size-4" />
-                    Learn How AI Can Help
-                  </Button>
-                </div>
-              </div>
-
-              <div className="relative animate-fade-up">
-                <DashboardMockup />
-              </div>
-            </div>
-          </div>
+        <section id="ai-tools" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-12 pt-6 sm:px-6 lg:px-8 lg:pb-16 lg:pt-14">
+          <h1 className="text-4xl font-semibold leading-[1.06] tracking-tight text-foreground sm:text-5xl lg:text-6xl">
+            Work Smarter.<br />Simplify More.<br /><span className="text-primary">With AI.</span>
+          </h1>
+          <p className="mt-3.5 max-w-xl text-lg text-muted-foreground">
+            Choose what you need to do and see which AI tools fit.
+          </p>
+          <ToolFinder tasks={buildFinderTasks(RESOURCE_CATEGORIES)} />
         </section>
 
-        {/* VALUE STRIP */}
-        <section className="border-y border-border bg-muted/30">
-          <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
-              {[
-                { icon: Clock, title: 'Save Time', desc: 'Cut hours from your week with smarter tools.' },
-                { icon: Repeat2, title: 'Automate Tasks', desc: 'Let AI handle the busywork for you.' },
-                { icon: Compass, title: 'Better Tools', desc: 'Hand-picked and compared side by side.' },
-                { icon: Gauge, title: 'Work Efficiently', desc: 'Do your best work with less friction.' },
-              ].map((v) => (
-                <div key={v.title} className="flex items-start gap-3">
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border bg-card text-primary shadow-sm">
-                    <v.icon className="size-5" />
-                  </span>
-                  <div>
-                    <p className="text-sm font-semibold text-foreground">{v.title}</p>
-                    <p className="mt-0.5 text-sm leading-relaxed text-muted-foreground">{v.desc}</p>
+        {featured.length === 2 && (
+          <section className="bg-secondary">
+            <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+              <h2 className="text-balance text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
+                ChatGPT or Claude for writing?
+              </h2>
+              <div className="mt-5 grid max-w-3xl grid-cols-2 divide-x divide-border overflow-hidden rounded-2xl border border-border bg-card">
+                {featured.map((tool) => (
+                  <div key={tool.name} className="p-4 sm:p-6">
+                    <h3 className="text-xl font-semibold text-foreground">{tool.name}</h3>
+                    <p className="mt-2 text-muted-foreground">{tool.bestFor}</p>
                   </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* TOOLS GRID */}
-        <section id="ai-tools" className="scroll-mt-20">
-          <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8 lg:py-28">
-            <div className="mx-auto max-w-2xl text-center">
-              <p className="text-sm font-semibold uppercase tracking-wide text-primary">Featured AI Tools</p>
-              <h2 className="mt-3 text-pretty text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                Find the Right AI Tools for the Way You Work
-              </h2>
-            </div>
-            <div className="mt-14">
-              <ResourceCategoryGrid />
-            </div>
-            <p className="mt-10 text-center">
-              <Link href="/resources" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
-                See all AI tool guides →
+                ))}
+              </div>
+              <Link
+                href="/resources/ai-writing"
+                className="mt-5 inline-flex h-12 items-center rounded-full bg-primary px-6 font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+              >
+                See all writing tools
               </Link>
-            </p>
-          </div>
-        </section>
-
-        {/* PRODUCTIVITY */}
-        <section id="productivity" className="scroll-mt-20 bg-muted/30 py-20 lg:py-28">
-          <div className="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:px-8 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-wide text-primary">Everyday Productivity</p>
-              <h2 className="mt-3 text-pretty text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-                Turn AI Into Your Everyday Productivity Advantage
-              </h2>
-              <ul className="mt-8 space-y-3">
-                {['Draft and reply to emails', 'Turn meetings into action items', 'Analyze data and surface insights'].map((b) => (
-                  <li key={b} className="flex items-start gap-3">
-                    <span className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                      <Check className="size-3" />
-                    </span>
-                    <span className="text-sm leading-relaxed text-foreground">{b}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
-            <div className="rounded-2xl border border-border bg-card p-6 shadow-xl shadow-primary/5">
-              <p className="text-sm font-semibold text-foreground border-b border-border pb-4">Automated workflow</p>
-              <ol className="mt-4 space-y-3">
-                {[
-                  { icon: Mail, label: 'New email received', status: 'Triaged by AI' },
-                  { icon: ListChecks, label: 'Tasks extracted', status: '4 items added' },
-                ].map((step, i) => (
-                  <li key={i} className="flex items-center gap-4 rounded-xl border border-border bg-background p-3.5">
-                    <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-accent text-primary">
-                      <step.icon className="size-4.5" />
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <p className="text-sm font-medium text-foreground">{step.label}</p>
-                      <p className="text-xs text-muted-foreground">{step.status}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
-        </section>
-
-        {/* HOW IT WORKS */}
-        <section id="how-it-works" className="scroll-mt-20 py-20">
-          <div className="mx-auto max-w-7xl px-4 text-center sm:px-6">
-            <h2 className="text-pretty text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              Work smarter in three simple steps
-            </h2>
-            <div className="mt-14 grid gap-6 md:grid-cols-3">
-              {[
-                { num: '01', title: 'Discover', desc: 'Find AI tools that match your goals.' },
-                { num: '02', title: 'Learn', desc: 'Understand how to use them effectively.' },
-                { num: '03', title: 'Simplify', desc: 'Build smarter workflows.' },
-              ].map((step) => (
-                <div key={step.num} className="rounded-2xl border border-border bg-card p-8 text-left">
-                  <span aria-hidden="true" className="font-mono text-4xl font-semibold text-primary">{step.num}</span>
-                  <h3 className="mt-4 text-lg font-semibold text-foreground">{step.title}</h3>
-                  <p className="mt-2 text-base leading-relaxed text-muted-foreground">{step.desc}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {children}
-
-        {/* NEWSLETTER */}
-        <section id="newsletter" className="scroll-mt-20 py-10">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <div className="relative overflow-hidden rounded-3xl border border-border bg-primary px-6 py-14 text-primary-foreground sm:px-12 text-center">
-              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">Get Smarter With AI</h2>
-              <p className="mx-auto mt-4 max-w-lg text-lg text-primary-foreground">
-                Practical AI tools, productivity tips, and strategies delivered to your inbox.
-              </p>
-              <NewsletterForm source="home" />
-            </div>
-          </div>
-        </section>
       </main>
 
       <SiteFooter />

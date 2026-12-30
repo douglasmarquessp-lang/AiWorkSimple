@@ -6,6 +6,7 @@
 
   --color-ring: var(--ring);
   --color-input: var(--input);
+  --color-field: var(--field);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
   --color-accent-foreground: var(--accent-foreground);
@@ -49,6 +50,47 @@
   --input: oklch(0.925 0.008 264);
   --ring: oklch(0.55 0.2 262);
   --radius: 0.75rem;
+  /* Border of text fields: needs more contrast than --border. */
+  --field: oklch(0.63 0.03 264);
+  /* Blue for text and icons; --primary stays the button fill in both themes. */
+  --primary-text: var(--primary);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --background: #0f182b;
+  --foreground: #eef3fc;
+  --card: #162138;
+  --card-foreground: #eef3fc;
+  --popover: #1b2741;
+  --popover-foreground: #eef3fc;
+  --secondary: #162138;
+  --secondary-foreground: #eef3fc;
+  --muted: #1b2741;
+  --muted-foreground: #aeb9ce;
+  --accent: #22355e;
+  --accent-foreground: #bcd1ff;
+  --destructive: oklch(0.72 0.17 25);
+  --border: #2f3e5e;
+  --input: #2f3e5e;
+  --field: #7f8fb0;
+  --ring: #8db2ff;
+  --primary-text: #8db2ff;
+}
+
+/* Text and icons in brand blue follow --primary-text so they stay readable on
+   dark backgrounds. Icons inside hovered groups keep their own hover color. */
+[data-theme='dark'] .text-primary:not(.group:hover *),
+[data-theme='dark'] .hover\:text-primary:hover {
+  color: var(--primary-text);
+}
+
+.theme-sun,
+[data-theme='dark'] .theme-moon {
+  display: none;
+}
+[data-theme='dark'] .theme-sun {
+  display: block;
 }
 
 @layer base {
@@ -136,7 +178,7 @@
 }
 
 .article-body a {
-  color: var(--primary);
+  color: var(--primary-text);
   text-decoration: underline;
   text-underline-offset: 2px;
 }

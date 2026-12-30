@@ -34,7 +34,9 @@ function Row({ row, tab }: { row: ArticleRow; tab: Tab }) {
           {item.score}
         </span>
         <span>
-          <span className="block font-semibold leading-snug" lang="en">{item.title}</span>
+          <span className="block font-semibold leading-snug" lang={row.ptTitle ? undefined : 'en'}>
+            {row.ptTitle ?? item.title}
+          </span>
           <span className="mt-1 block text-sm text-muted-foreground">{info}</span>
         </span>
       </a>

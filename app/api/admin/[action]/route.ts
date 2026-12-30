@@ -47,7 +47,7 @@ function summary(r: ArticleRecord) {
     draftReviewed: Boolean(r.draftReviewedAt),
     live: pick(r.live),
     liveReviewed: Boolean(r.liveReviewedAt),
-    hasPt: r.slug in PT_ARTICLES,
+    ptTitle: PT_ARTICLES[r.slug]?.title ?? null,
   };
 }
 

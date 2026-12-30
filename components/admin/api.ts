@@ -6,7 +6,7 @@ export interface ArticleRow {
   draftReviewed: boolean;
   live: { title: string; score: number } | null;
   liveReviewed: boolean;
-  hasPt: boolean;
+  ptTitle: string | null;
 }
 
 export interface GuideRow {

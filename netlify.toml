@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # Used at build time for canonical URLs, Open Graph and the sitemap.
+  NEXT_PUBLIC_SITE_URL = "https://www.aiworksimple.com"
+
+# Previews also build the draft pressels, as they did before.
+[context.deploy-preview.environment]
+  SHOW_DRAFT_PRESSELS = "true"

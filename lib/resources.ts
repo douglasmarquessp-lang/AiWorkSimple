@@ -498,7 +498,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
     title: 'AI Research',
     headline: 'Best AI Research Tools for Finding and Summarising Information',
     description:
-      'Perplexity, NotebookLM, Elicit and Consensus compared: AI tools that search, cite sources and summarise documents and academic papers.',
+      'Perplexity, Gemini Notebook, Elicit and Consensus compared: AI tools that search, cite sources and summarise documents and academic papers.',
     cardDescription: 'Summarize, analyze, and find sourced answers across large amounts of information.',
     lastReviewed: LAST_REVIEWED,
     intro: [
@@ -526,14 +526,14 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         ],
       },
       {
-        name: 'NotebookLM',
+        name: 'Gemini Notebook',
         vendor: 'Google',
         url: 'https://notebooklm.google/',
         bestFor: 'Working with your own documents and notes',
         freePlan: 'Yes',
         pricing: 'Free to use; higher limits available through some Google plans.',
         summary:
-          'NotebookLM answers questions using only the sources you add, such as PDFs, documents and web pages, and cites the passages it used. It can also produce study guides and audio overviews of your material.',
+          'Gemini Notebook (called NotebookLM until July 2026) answers questions using only the sources you add, such as PDFs, documents and web pages, and cites the passages it used. It can also produce study guides and audio overviews of your material.',
         pros: [
           'Grounded in your sources, which reduces made-up answers',
           'Citations link to exact passages',
@@ -585,7 +585,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
     ],
     howToChoose: [
       'For general questions and current topics, use a web research tool with citations (Perplexity).',
-      'For your own reports, contracts or course material, use a document-grounded tool (NotebookLM).',
+      'For your own reports, contracts or course material, use a document-grounded tool (Gemini Notebook).',
       'For academic work, combine a paper search tool (Elicit or Consensus) with reading the most important papers yourself.',
       'Always open the cited source before you rely on a claim, especially for numbers, quotes and dates.',
     ],

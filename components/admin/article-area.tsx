@@ -175,6 +175,12 @@ export function ArticleArea({ slug, onSignedOut }: { slug: string | null; onSign
           ) : null}
           <h1 className="mt-2 text-3xl font-semibold leading-tight tracking-tight">{pt.title}</h1>
           <p className="mt-3 text-lg text-muted-foreground">{pt.description}</p>
+          {article.image ? (
+            <figure className="mt-5">
+              <img src={article.image} alt={article.imageAlt ?? ''} className="h-auto w-full rounded-2xl border border-border" />
+              <figcaption className="mt-2 text-sm text-muted-foreground">Imagem do artigo. No site ela aparece em inglês, como aqui.</figcaption>
+            </figure>
+          ) : null}
           <div className="mt-2">
             <LocalArticleBody markdown={pt.body} />
           </div>

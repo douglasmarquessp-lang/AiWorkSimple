@@ -21,7 +21,7 @@ export default function PrivacyPage() {
     >
       <h2>1. Who we are</h2>
       <p>
-        AIWorkSimple.com (&quot;AIWorkSimple&quot;, &quot;we&quot;, &quot;us&quot;) is an independent website run by
+        AIWorkSimple.com (&quot;AIWorkSimple&quot;, &quot;we&quot;, &quot;us&quot;) is an independent website run by{' '}
         {SITE_OWNER} that publishes guides and comparisons of AI and productivity tools. For any privacy question, contact us at{' '}
         <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>

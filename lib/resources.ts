@@ -58,8 +58,8 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
     cardDescription: 'Draft emails, posts, and documents faster with tools that adapt to your voice.',
     lastReviewed: LAST_REVIEWED,
     intro: [
-      'AI writing tools are best at the first 70% of a piece of writing: getting a draft on the page, restructuring a messy outline, or offering three alternative subject lines. The last 30%—facts, judgement and your own voice—still needs you.',
-      'The tools below fall into two groups. General-purpose assistants (ChatGPT, Claude) can write almost anything if you give them good instructions. Specialised tools (Grammarly, Jasper) wrap AI around a specific workflow, such as polishing text where you already write or producing on-brand marketing copy.',
+      'AI writing tools are best at the first 70% of a piece of writing: getting a draft on the page, restructuring a messy outline, or offering three alternative subject lines. The last 30%—facts, judgment and your own voice—still needs you.',
+      'The tools below fall into two groups. General-purpose assistants (ChatGPT, Claude) can write almost anything if you give them good instructions. Specialized tools (Grammarly, Jasper) wrap AI around a specific workflow, such as polishing text where you already write or producing on-brand marketing copy.',
     ],
     tools: [
       {
@@ -89,7 +89,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         freePlan: 'Yes',
         pricing: 'Free plan; paid individual and team plans with higher usage limits.',
         summary:
-          'A general-purpose assistant that many writers like for long-form work. It handles long inputs well, which makes it useful for summarising and editing large documents or keeping a consistent voice across a long piece.',
+          'A general-purpose assistant that many writers like for long-form work. It handles long inputs well, which makes it useful for summarizing and editing large documents or keeping a consistent voice across a long piece.',
         pros: [
           'Handles long documents and detailed instructions well',
           'Output often needs less editing to sound natural',
@@ -102,7 +102,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
       },
       {
         name: 'Grammarly',
-        vendor: 'Grammarly',
+        vendor: 'Superhuman',
         url: 'https://www.grammarly.com/',
         bestFor: 'Polishing text inside the apps you already use',
         freePlan: 'Yes',
@@ -169,7 +169,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
     cardDescription: 'Assistants and copilots that organize your day, notes and meetings.',
     lastReviewed: LAST_REVIEWED,
     intro: [
-      'The most useful AI productivity tool is usually the one built into software you already live in. An assistant inside your notes, documents or email can summarise, draft and search without you switching windows.',
+      'The most useful AI productivity tool is usually the one built into software you already live in. An assistant inside your notes, documents or email can summarize, draft and search without you switching windows.',
       'Start by asking where your time actually goes—meetings, email, searching for information, writing updates—and pick the tool that targets that bottleneck.',
     ],
     tools: [
@@ -181,7 +181,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         freePlan: 'Limited trial',
         pricing: 'AI features are included in some paid Notion plans; free workspaces get limited access.',
         summary:
-          'Notion AI can summarise pages, draft documents, fill database properties and answer questions using the content in your workspace. It is most valuable when your team already documents its work in Notion.',
+          'Notion AI can summarize pages, draft documents, fill database properties and answer questions using the content in your workspace. It is most valuable when your team already documents its work in Notion.',
         pros: [
           'Answers questions using your own workspace content',
           'Useful for meeting notes, project summaries and wikis',
@@ -196,19 +196,19 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         name: 'Microsoft 365 Copilot',
         vendor: 'Microsoft',
         url: 'https://www.microsoft.com/microsoft-365/copilot',
-        bestFor: 'Organisations that run on Outlook, Word, Excel and Teams',
+        bestFor: 'Organizations that run on Outlook, Word, Excel and Teams',
         freePlan: 'No (some features in consumer plans)',
         pricing: 'Business add-on per user; some Copilot features are included in certain consumer plans.',
         summary:
-          'Copilot works across Microsoft 365 apps: summarising Teams meetings, drafting Outlook replies, creating first drafts in Word and helping analyse data in Excel. Admins can manage it centrally.',
+          'Copilot works across Microsoft 365 apps: summarizing Teams meetings, drafting Outlook replies, creating first drafts in Word and helping analyze data in Excel. Admins can manage it centrally.',
         pros: [
           'Deep integration with Microsoft 365 apps and data',
           'Meeting recaps and email summaries can save real time',
           'Enterprise security and admin controls',
         ],
         cons: [
-          'Business licences are a significant extra cost per user',
-          'Works best when files and permissions are well organised',
+          'Business licenses are a significant extra cost per user',
+          'Works best when files and permissions are well organized',
         ],
       },
       {
@@ -219,7 +219,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         freePlan: 'Included in many Workspace plans',
         pricing: 'Available in Google Workspace business plans; check your plan for current features.',
         summary:
-          'Gemini helps you write in Docs and Gmail, summarise long email threads, organise data in Sheets and take notes in Meet. Like Copilot, its main advantage is that it sits inside tools you already use.',
+          'Gemini helps you write in Docs and Gmail, summarize long email threads, organize data in Sheets and take notes in Meet. Like Copilot, its main advantage is that it sits inside tools you already use.',
         pros: [
           'Built into Gmail, Docs, Sheets and Meet',
           'Useful thread and document summaries',
@@ -259,11 +259,11 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
     faqs: [
       {
         q: 'Can AI really save me hours each week?',
-        a: 'It can save meaningful time on repetitive tasks like summarising meetings or drafting routine emails, but the amount varies a lot by role. Measure one workflow before and after rather than relying on vendor claims.',
+        a: 'It can save meaningful time on repetitive tasks like summarizing meetings or drafting routine emails, but the amount varies a lot by role. Measure one workflow before and after rather than relying on vendor claims.',
       },
       {
         q: 'Is it legal to record and transcribe meetings?',
-        a: 'Rules differ by country and state, and many require consent from everyone on the call. Always announce that a meeting is being recorded and follow your organisation’s policy.',
+        a: 'Rules differ by country and state, and many require consent from everyone on the call. Always announce that a meeting is being recorded and follow your organization’s policy.',
       },
       {
         q: 'Should I use several AI assistants at once?',
@@ -280,7 +280,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
     cardDescription: 'Connect your apps and automate repetitive workflows end to end.',
     lastReviewed: LAST_REVIEWED,
     intro: [
-      'Automation platforms connect the apps you use and move information between them: a form submission becomes a CRM contact, an email attachment is saved to a folder, a new lead triggers a Slack message. AI steps add the ability to classify, summarise or draft text inside those workflows.',
+      'Automation platforms connect the apps you use and move information between them: a form submission becomes a CRM contact, an email attachment is saved to a folder, a new lead triggers a Slack message. AI steps add the ability to classify, summarize or draft text inside those workflows.',
       'The main trade-off is ease of use versus flexibility and cost at scale. Visual, beginner-friendly tools are quick to start; more technical tools give you more control and can be cheaper for high volumes.',
     ],
     tools: [
@@ -292,7 +292,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         freePlan: 'Yes',
         pricing: 'Free plan with limited tasks; paid plans priced by task volume and features.',
         summary:
-          'Zapier connects thousands of apps through simple trigger-and-action workflows called Zaps. Built-in AI features help you describe a workflow in plain language and add AI steps for summarising or categorising data.',
+          'Zapier connects thousands of apps through simple trigger-and-action workflows called Zaps. Built-in AI features help you describe a workflow in plain language and add AI steps for summarizing or categorizing data.',
         pros: [
           'Very large library of app integrations',
           'Easiest learning curve of the group',
@@ -330,7 +330,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         freePlan: 'Self-hosted community edition',
         pricing: 'Self-hosted community edition is free; paid cloud and enterprise plans available.',
         summary:
-          'n8n is a workflow automation tool with a source-available licence that you can self-host. It is popular for building AI agent workflows because it combines a visual editor with code nodes and flexible AI integrations.',
+          'n8n is a workflow automation tool with a source-available license that you can self-host. It is popular for building AI agent workflows because it combines a visual editor with code nodes and flexible AI integrations.',
         pros: [
           'Self-hosting option for data control and lower cost at scale',
           'Code nodes when the visual builder is not enough',
@@ -345,7 +345,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         name: 'Power Automate',
         vendor: 'Microsoft',
         url: 'https://www.microsoft.com/power-platform/products/power-automate',
-        bestFor: 'Organisations standardised on Microsoft 365',
+        bestFor: 'Organizations standardized on Microsoft 365',
         freePlan: 'Included with some Microsoft 365 plans',
         pricing: 'Standard connectors come with many Microsoft 365 plans; premium features are paid.',
         summary:
@@ -353,7 +353,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         pros: [
           'Native fit with Microsoft 365 and enterprise governance',
           'Desktop (RPA) automation for legacy apps',
-          'May already be included in your licence',
+          'May already be included in your license',
         ],
         cons: [
           'Premium connectors and features add licensing complexity',
@@ -364,8 +364,8 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
     howToChoose: [
       'Write down one workflow you repeat every week and the apps it touches. Check that each app has an integration in the tool you are considering.',
       'If you are new to automation, start with Zapier or Make on a free plan.',
-      'If you handle sensitive data or expect high volumes, consider n8n self-hosted or your existing Microsoft licence.',
-      'Add AI steps only where judgement is needed (classifying, summarising). Plain rules are cheaper and more predictable.',
+      'If you handle sensitive data or expect high volumes, consider n8n self-hosted or your existing Microsoft license.',
+      'Add AI steps only where judgment is needed (classifying, summarizing). Plain rules are cheaper and more predictable.',
     ],
     faqs: [
       {
@@ -387,11 +387,11 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
     title: 'AI Marketing',
     headline: 'Best AI Marketing Tools for Small Teams',
     description:
-      'HubSpot, Semrush, Copy.ai and Surfer compared: AI tools for CRM, SEO research, marketing copy and content optimisation, with honest pros and cons.',
+      'HubSpot, Semrush, Copy.ai and Surfer compared: AI tools for CRM, SEO research, marketing copy and content optimization, with honest pros and cons.',
     cardDescription: 'Plan campaigns, research keywords and produce marketing content with AI.',
     lastReviewed: LAST_REVIEWED,
     intro: [
-      'AI marketing tools help with research, planning and production: finding keywords, drafting campaign copy, optimising pages and personalising emails. They do not replace knowing your customer.',
+      'AI marketing tools help with research, planning and production: finding keywords, drafting campaign copy, optimizing pages and personalizing emails. They do not replace knowing your customer.',
       'For small teams, the best results usually come from pairing one research tool (to decide what to make) with one production tool (to make it faster), rather than buying an all-in-one suite on day one.',
     ],
     tools: [
@@ -403,7 +403,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         freePlan: 'Yes (free CRM tools)',
         pricing: 'Free tools available; paid Starter, Professional and Enterprise tiers.',
         summary:
-          'HubSpot combines CRM, email marketing and content tools, with AI features (Breeze) for drafting emails, summarising contact records and building content. It suits teams that want their marketing data in one system.',
+          'HubSpot combines CRM, email marketing and content tools, with AI features (Breeze) for drafting emails, summarizing contact records and building content. It suits teams that want their marketing data in one system.',
         pros: [
           'CRM, email and content in one platform',
           'Generous free tools for getting started',
@@ -438,29 +438,29 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         vendor: 'Copy.ai',
         url: 'https://www.copy.ai/',
         bestFor: 'Repeatable go-to-market copy workflows',
-        freePlan: 'Yes (limited)',
-        pricing: 'Limited free plan; paid plans for individuals and teams.',
+        freePlan: 'None listed',
+        pricing: 'Paid plans only on the pricing page: Chat from $29 per month ($24 billed annually); Growth from $1,000 per month. Checked December 30, 2026.',
         summary:
           'Copy.ai focuses on marketing and sales copy, with workflows that turn inputs (a product page, a prospect list) into outputs (ad variations, outreach emails) in a repeatable way.',
         pros: [
           'Workflows for repeatable marketing and sales tasks',
           'Quick variations for ads, emails and social posts',
-          'Easy to get started',
         ],
         cons: [
           'Output still needs editing for accuracy and voice',
           'Overlaps with what general assistants can do for simple tasks',
+          'Big price jump from the Chat plan to the Growth plan',
         ],
       },
       {
         name: 'Surfer',
         vendor: 'Surfer',
-        url: 'https://surferseo.com/',
-        bestFor: 'Optimising articles for specific search queries',
-        freePlan: 'No',
-        pricing: 'Paid plans; check the site for current offers.',
+        url: 'https://surfer.ai/',
+        bestFor: 'Optimizing articles for specific search queries',
+        freePlan: 'Free trial',
+        pricing: 'Paid plans, with a free trial for new accounts; check the site for current prices.',
         summary:
-          'Surfer analyses top-ranking pages for a query and gives you guidance on topics, structure and terms to cover. It works well as a checklist for writers who already know their subject.',
+          'Surfer analyzes top-ranking pages for a query and gives you guidance on topics, structure and terms to cover. It works well as a checklist for writers who already know their subject.',
         pros: [
           'Clear, actionable content briefs and scores',
           'Integrates with common writing tools',
@@ -468,7 +468,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         ],
         cons: [
           'Chasing a score can lead to bloated content',
-          'No free plan',
+          'No permanent free plan',
         ],
       },
     ],
@@ -476,7 +476,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
       'Decide what limits your growth today: not knowing what to create (research), not having time to create it (production), or not following up with leads (CRM).',
       'Start with free tiers: HubSpot’s free tools and Semrush’s limited account are enough to learn whether you need more.',
       'Treat AI-generated copy as a first draft. Your offer, proof and customer insight are what make marketing work.',
-      'Avoid buying overlapping tools. A general AI assistant plus one specialised tool covers most small-team needs.',
+      'Avoid buying overlapping tools. A general AI assistant plus one specialized tool covers most small-team needs.',
     ],
     faqs: [
       {
@@ -485,7 +485,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
       },
       {
         q: 'Do I need an SEO tool if I am just starting?',
-        a: 'Not immediately. Free sources such as Google Search Console can take you a long way. Paid SEO tools become valuable once you publish regularly and want to prioritise topics.',
+        a: 'Not immediately. Free sources such as Google Search Console can take you a long way. Paid SEO tools become valuable once you publish regularly and want to prioritize topics.',
       },
       {
         q: 'Is AI-generated content allowed on social platforms?',
@@ -496,14 +496,14 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
   {
     slug: 'ai-research',
     title: 'AI Research',
-    headline: 'Best AI Research Tools for Finding and Summarising Information',
+    headline: 'Best AI Research Tools for Finding and Summarizing Information',
     description:
-      'Perplexity, Gemini Notebook, Elicit and Consensus compared: AI tools that search, cite sources and summarise documents and academic papers.',
+      'Perplexity, Gemini Notebook, Elicit and Consensus compared: AI tools that search, cite sources and summarize documents and academic papers.',
     cardDescription: 'Summarize, analyze, and find sourced answers across large amounts of information.',
     lastReviewed: LAST_REVIEWED,
     intro: [
       'AI research tools are most useful when they show their sources. A good tool lets you click through to the original page or paper and check that the summary is accurate.',
-      'There are two kinds of research tools here: those that search the web or academic literature for you, and those that work only with documents you upload. Many people use one of each.',
+      'There are two kinds of research tools here: those that search the web or academic literature for you, and those that work mainly with documents you add. Many people use one of each.',
     ],
     tools: [
       {
@@ -514,7 +514,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         freePlan: 'Yes',
         pricing: 'Free plan; paid plan with more advanced searches and models.',
         summary:
-          'Perplexity answers questions by searching the web and summarising what it finds, with numbered citations next to each claim. It is a fast way to get oriented on a new topic.',
+          'Perplexity answers questions by searching the web and summarizing what it finds, with numbered citations next to each claim. It is a fast way to get oriented on a new topic.',
         pros: [
           'Citations make it easy to verify claims',
           'Follow-up questions keep context',
@@ -533,15 +533,15 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         freePlan: 'Yes',
         pricing: 'Free to use; higher limits available through some Google plans.',
         summary:
-          'Gemini Notebook (called NotebookLM until July 2026) answers questions using only the sources you add, such as PDFs, documents and web pages, and cites the passages it used. It can also produce study guides and audio overviews of your material.',
+          'Gemini Notebook (called NotebookLM until July 2026) answers questions using the sources in your notebook, such as PDFs, documents and web pages, and cites the passages it used. It can also search the web for sources to add. You can turn your material into study guides and audio overviews.',
         pros: [
           'Grounded in your sources, which reduces made-up answers',
           'Citations link to exact passages',
           'Useful for reports, course material and research packs',
         ],
         cons: [
-          'Does not search the wider web for new sources',
-          'Check what you upload against your organisation’s data policies',
+          'Answers are only as good as the sources in the notebook',
+          'Check what you upload against your organization’s data policies',
         ],
       },
       {
@@ -552,7 +552,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         freePlan: 'Yes (basic)',
         pricing: 'Basic free plan; paid plans for heavier use and advanced features.',
         summary:
-          'Elicit searches academic papers, summarises findings and extracts data such as sample size or methodology into a table. It speeds up the early stages of a literature review.',
+          'Elicit searches academic papers, summarizes findings and extracts data such as sample size or methodology into a table. It speeds up the early stages of a literature review.',
         pros: [
           'Searches a large database of academic papers',
           'Extracts key details into comparable tables',
@@ -571,7 +571,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         freePlan: 'Yes',
         pricing: 'Free plan with limits; paid plan for unlimited advanced searches.',
         summary:
-          'Consensus answers yes/no and “what does the evidence say” questions by searching peer-reviewed research and summarising the findings, with links to each paper.',
+          'Consensus answers yes/no and “what does the evidence say” questions by searching peer-reviewed research and summarizing the findings, with links to each paper.',
         pros: [
           'Focused on peer-reviewed sources',
           'Quick overview of where the evidence points',
@@ -600,7 +600,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
       },
       {
         q: 'Is my uploaded data private?',
-        a: 'It depends on the vendor and your plan. Read the privacy settings and avoid uploading confidential or personal data unless your organisation has approved the tool.',
+        a: 'It depends on the vendor and your plan. Read the privacy settings and avoid uploading confidential or personal data unless your organization has approved the tool.',
       },
     ],
   },
@@ -614,7 +614,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
     lastReviewed: LAST_REVIEWED,
     intro: [
       'AI design tools range from all-in-one editors with AI features to pure image generators. For most business use—social posts, presentations, simple ads—an editor with templates and AI helpers gets you further than a generator alone.',
-      'Before using AI-generated images commercially, check the tool’s licence terms and avoid generating images that imitate a specific living artist, a real person or a trademark.',
+      'Before using AI-generated images commercially, check the tool’s license terms and avoid generating images that imitate a specific living artist, a real person or a trademark.',
     ],
     tools: [
       {
@@ -629,7 +629,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         pros: [
           'Templates for almost every format',
           'AI tools built into a simple editor',
-          'Brand kits keep colours and fonts consistent',
+          'Brand kits keep colors and fonts consistent',
         ],
         cons: [
           'Template-based designs can look generic',
@@ -663,7 +663,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         freePlan: 'No',
         pricing: 'Paid subscription plans.',
         summary:
-          'Midjourney is known for striking, artistic images and offers fine control over style. It is a favourite for concept art, mood boards and creative campaigns.',
+          'Midjourney is known for striking, artistic images and offers fine control over style. It is a favorite for concept art, mood boards and creative campaigns.',
         pros: [
           'High image quality and aesthetic range',
           'Style and reference controls',
@@ -680,7 +680,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         url: 'https://www.figma.com/',
         bestFor: 'Interface design, prototypes and design collaboration',
         freePlan: 'Yes',
-        pricing: 'Free starter plan; paid plans for professional and organisation use, with AI features.',
+        pricing: 'Free starter plan; paid plans for professional and organization use, with AI features.',
         summary:
           'Figma is the standard tool for designing websites and apps. Its AI features help generate first drafts of layouts, rename layers, create content and turn designs into prototypes faster.',
         pros: [
@@ -707,7 +707,7 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
       },
       {
         q: 'Will AI replace designers?',
-        a: 'AI tools speed up production, but brand strategy, layout judgement and understanding the audience still need a human. Many designers now use AI as one tool among many.',
+        a: 'AI tools speed up production, but brand strategy, layout judgment and understanding the audience still need a human. Many designers now use AI as one tool among many.',
       },
       {
         q: 'Which tool is best for logos?',

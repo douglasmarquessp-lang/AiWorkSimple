@@ -41,20 +41,14 @@ export default function ContactPage() {
         </li>
         <li>
           <strong>Partnerships.</strong> Vendors are welcome to get in touch, but payment cannot buy a place in our
-          guides or a favourable description. See our <Link href="/affiliate-disclosure">affiliate disclosure</Link>.
+          guides or a favorable description. See our <Link href="/affiliate-disclosure">affiliate disclosure</Link>.
         </li>
         <li>
-          <strong>Privacy requests.</strong> To access, correct or delete personal data we hold about you (for
-          example, your newsletter subscription), email us with the subject line &quot;Privacy request&quot;. See
+          <strong>Privacy requests.</strong> To access, correct or delete personal data we hold about you, such
+          as past emails, email us with the subject line &quot;Privacy request&quot;. See
           the <Link href="/privacy">privacy policy</Link> for details.
         </li>
       </ul>
-
-      <h2>Newsletter</h2>
-      <p>
-        Every newsletter email includes an unsubscribe link. If you have trouble unsubscribing, email us and we will
-        remove you manually.
-      </p>
     </LegalPage>
   );
 }

@@ -21,7 +21,7 @@ export interface LocalArticle {
   updatedAt?: string;
   /** Optional absolute or root-relative image URL for cards and Open Graph. */
   image?: string;
-  /** Article body in GitHub-flavoured Markdown. */
+  /** Article body in GitHub-flavored Markdown. */
   body: string;
 }
 

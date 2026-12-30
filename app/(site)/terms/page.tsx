@@ -6,7 +6,7 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = pageMetadata({
   title: 'Terms of Use',
-  description: 'The terms that apply when you use AIWorkSimple.com, its guides, newsletter and links to third-party tools.',
+  description: 'The terms that apply when you use AIWorkSimple.com, its guides, articles and links to third-party tools.',
   path: '/terms',
 });
 
@@ -20,8 +20,8 @@ export default function TermsPage() {
     >
       <h2>1. About these terms</h2>
       <p>
-        These terms govern your use of AIWorkSimple.com (the &quot;site&quot;), including its articles, resource
-        guides and newsletter. If you do not agree with them, please do not use the site.
+        These terms govern your use of AIWorkSimple.com (the &quot;site&quot;), including its articles and
+        resource guides. If you do not agree with them, please do not use the site.
       </p>
 
       <h2>2. Information only, not professional advice</h2>
@@ -40,7 +40,7 @@ export default function TermsPage() {
       <p>
         The site links to third-party websites and products. We do not own or control them and are not responsible
         for their content, availability, pricing, data practices or the outcome of any purchase. Your relationship
-        with any vendor is governed by that vendor&apos;s own terms. Some links are affiliate links; see our{' '}
+        with any vendor is governed by that vendor&apos;s own terms. Some links may be affiliate links; see our{' '}
         <Link href="/affiliate-disclosure">affiliate disclosure</Link>.
       </p>
 
@@ -56,15 +56,15 @@ export default function TermsPage() {
       <p>You agree not to:</p>
       <ul>
         <li>use the site in any way that breaks the law or infringes anyone&apos;s rights;</li>
-        <li>attempt to gain unauthorised access to the site, its servers or related systems;</li>
-        <li>submit forms with someone else&apos;s email address or automated, abusive traffic.</li>
+        <li>attempt to gain unauthorized access to the site, its servers or related systems;</li>
+        <li>send automated or abusive traffic to the site.</li>
       </ul>
 
-      <h2>6. Newsletter</h2>
+      <h2>6. Privacy and advertising</h2>
       <p>
-        If you subscribe to our newsletter, you agree to receive emails from us. You can unsubscribe at any time using
-        the link in any email. How we handle your email address is described in our{' '}
-        <Link href="/privacy">privacy policy</Link>.
+        How we handle personal data, cookies and advertising is described in our{' '}
+        <Link href="/privacy">privacy policy</Link>. The site may show ads from third parties. An ad is not an
+        endorsement by us.
       </p>
 
       <h2>7. Disclaimer of warranties</h2>

@@ -41,7 +41,7 @@ function LocalArticleView({ article }: { article: LocalArticle }) {
     description: article.description,
     datePublished: article.publishedAt,
     dateModified: article.updatedAt ?? article.publishedAt,
-    author: { '@type': 'Organization', name: article.author },
+    author: { '@type': 'Person', name: article.author, url: absoluteUrl('/about') },
     publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') },
     mainEntityOfPage: url,
     wordCount: countWords(article.body),
@@ -60,7 +60,12 @@ function LocalArticleView({ article }: { article: LocalArticle }) {
         </h1>
         <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{article.description}</p>
         <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 border-b border-border pb-6 text-sm text-muted-foreground">
-          <span>{article.author}</span>
+          <span>
+            By{' '}
+            <Link href="/about" className="font-medium text-foreground underline-offset-2 hover:underline">
+              {article.author}
+            </Link>
+          </span>
           <span aria-hidden="true">·</span>
           <time dateTime={article.publishedAt}>{formatDate(article.publishedAt)}</time>
           {article.updatedAt && article.updatedAt !== article.publishedAt ? (

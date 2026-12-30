@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { validateEmail } from '@/lib/newsletter';
 
 describe('validateEmail', () => {
-  it('accepts and normalises valid addresses', () => {
+  it('accepts and normalizes valid addresses', () => {
     expect(validateEmail('  Name.Surname+tag@Example.co.uk ')).toEqual({ ok: true, email: 'name.surname+tag@example.co.uk' });
   });
 

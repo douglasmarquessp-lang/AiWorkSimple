@@ -1,4 +1,5 @@
 import type { LocalArticle } from '@/lib/local-articles';
+import { SITE_OWNER } from '@/lib/site';
 
 const article: LocalArticle = {
   slug: 'evaluate-ai-tools-before-you-pay',
@@ -8,8 +9,9 @@ const article: LocalArticle = {
     'A practical checklist for testing an AI tool during a free trial: real-task tests, accuracy, data privacy, pricing at scale, integrations, lock-in and support.',
   category: 'Guides',
   tags: ['buying guide', 'AI tools', 'privacy', 'pricing'],
-  author: 'AIWorkSimple Editorial Team',
+  author: SITE_OWNER,
   publishedAt: '2026-12-21',
+  updatedAt: '2026-12-30',
   body: `
 There is no shortage of AI tools promising to save you hours every week. Some of them will. Many will end up as another forgotten subscription. The difference usually is not the technology. It is whether the tool fits a real, recurring task in your work, at a price that makes sense, without creating new risks.
 
@@ -50,7 +52,7 @@ Tools that show their sources, let you review before anything is sent, or make i
 
 ## 4. Read the data and privacy terms
 
-This step is easy to skip and important not to. Before putting work data into any AI tool, find answers to these questions in the vendor's privacy policy, terms or trust centre:
+This step is easy to skip and important not to. Before putting work data into any AI tool, find answers to these questions in the vendor's privacy policy, terms or trust center:
 
 - **Is my data used to train models?** Many business plans exclude this by default; some consumer plans do not. Check whether there is a setting to opt out.
 - **Where is data stored and for how long?** This matters for regulations such as the GDPR, LGPD or industry rules.
@@ -58,7 +60,7 @@ This step is easy to skip and important not to. Before putting work data into an
 - **Which certifications does it have?** Security reports and certifications such as SOC 2 or ISO 27001 are common for business tools.
 - **Can I delete my data?** And is there an export option?
 
-If your organisation has an IT or security team, ask them before uploading anything sensitive. Many companies keep a list of approved AI tools.
+If your organization has an IT or security team, ask them before uploading anything sensitive. Many companies keep a list of approved AI tools.
 
 ## 5. Model the real cost
 
@@ -86,7 +88,7 @@ AI tools change quickly, and so do the companies behind them. Before committing,
 - Check how often the product is updated and whether the changelog is public.
 - Try contacting support during the trial with a real question and see how long a reply takes.
 - Look for documentation that explains features clearly, not just marketing pages.
-- Read recent reviews from users with a similar use case, and be sceptical of reviews that only praise.
+- Read recent reviews from users with a similar use case, and be skeptical of reviews that only praise.
 
 ## Putting it together: a simple scorecard
 
@@ -106,7 +108,7 @@ Weight the criteria by what matters most to you. Data and privacy may be non-neg
 
 ## A note on our own recommendations
 
-We publish comparisons of AI tools, and some links on this site are affiliate links. That is exactly why we suggest you run your own tests: no review, including ours, can know your exact workflow. Use guides to build a shortlist, then let your real tasks make the final decision. You can read how we handle this in our [affiliate disclosure](/affiliate-disclosure).
+We publish comparisons of AI tools, and some links on this site may be affiliate links. That is exactly why we suggest you run your own tests: no review, including ours, can know your exact workflow. Use guides to build a shortlist, then let your real tasks make the final decision. You can read how we handle this in our [affiliate disclosure](/affiliate-disclosure).
 
 ## Final thought
 

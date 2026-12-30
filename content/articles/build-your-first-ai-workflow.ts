@@ -1,4 +1,5 @@
 import type { LocalArticle } from '@/lib/local-articles';
+import { SITE_OWNER } from '@/lib/site';
 
 const article: LocalArticle = {
   slug: 'build-your-first-ai-workflow',
@@ -8,8 +9,9 @@ const article: LocalArticle = {
     'A step-by-step guide to automating one repetitive task with a no-code tool and an AI step, including how to pick the task, test it safely and measure the result.',
   category: 'Automation',
   tags: ['automation', 'Zapier', 'Make', 'workflows'],
-  author: 'AIWorkSimple Editorial Team',
+  author: SITE_OWNER,
   publishedAt: '2026-12-21',
+  updatedAt: '2026-12-30',
   body: `
 "Automate your work with AI" sounds like a big project. In practice, the most useful first automation is usually small and a little boring: a task you do every week that follows roughly the same steps each time. Automating one of those well teaches you more than any number of ambitious plans.
 
@@ -44,7 +46,7 @@ Before opening any tool, write the process as a short list in the form "when thi
 
 This list is your specification. If you cannot describe the workflow clearly in a few lines, it is probably too complex for a first project. Simplify it.
 
-Notice that only one step uses AI. That is typical of good automations. Most steps are plain rules (when X, copy Y to Z), which are cheap, fast and predictable. AI is used only where judgement is needed, such as understanding free-text messages.
+Notice that only one step uses AI. That is typical of good automations. Most steps are plain rules (when X, copy Y to Z), which are cheap, fast and predictable. AI is used only where judgment is needed, such as understanding free-text messages.
 
 ## Step 3: Choose a tool
 
@@ -53,7 +55,7 @@ For a first workflow, the deciding factors are whether the tool connects to the 
 - **Zapier** has the widest range of app connections and the gentlest learning curve.
 - **Make** shows your workflow as a visual diagram and handles branching well.
 - **n8n** suits technical users who want more control or to host it themselves.
-- **Power Automate** makes sense if your organisation runs on Microsoft 365.
+- **Power Automate** makes sense if your organization runs on Microsoft 365.
 
 All of them have free plans or trials that are enough to build and test a simple workflow. Our [AI automation tools comparison](/resources/ai-automation) covers the differences in more detail.
 

@@ -1,4 +1,5 @@
 import type { LocalArticle } from '@/lib/local-articles';
+import { SITE_OWNER } from '@/lib/site';
 
 const article: LocalArticle = {
   slug: 'write-better-ai-prompts-for-work',
@@ -8,8 +9,9 @@ const article: LocalArticle = {
     'A simple five-part framework for writing AI prompts that produce useful work output, with before-and-after examples and common mistakes to avoid.',
   category: 'Guides',
   tags: ['prompting', 'ChatGPT', 'Claude', 'AI writing'],
-  author: 'AIWorkSimple Editorial Team',
+  author: SITE_OWNER,
   publishedAt: '2026-12-21',
+  updatedAt: '2026-12-30',
   body: `
 Most disappointing AI output has the same cause: the request was too vague. When you ask an AI assistant to "write an email about the project delay", it has to guess who the email is for, what the delay is, how formal to be and what you want the reader to do next. It fills those gaps with safe, generic choices, and you get a safe, generic email.
 
@@ -50,8 +52,8 @@ Constraints prevent the most common annoyances. Examples:
 - "Do not invent figures. If information is missing, write [MISSING] instead."
 - "Avoid jargon and buzzwords."
 - "Keep it under 120 words."
-- "Use British English."
-- "Include the deadline of 14 March."
+- "Use American English."
+- "Include the March 14 deadline."
 
 The first example is especially valuable for work tasks. Asking the model to flag gaps rather than fill them reduces the chance of confident-sounding mistakes.
 
@@ -63,7 +65,7 @@ Here is a typical first attempt:
 
 And here is the same request using the framework:
 
-> **Context:** We are building a new customer portal for a client. Launch was planned for 3 March. Their security review took two weeks longer than expected, so launch will move to 17 March. Everything else is on track.
+> **Context:** We are building a new customer portal for a client. Launch was planned for March 3. Their security review took two weeks longer than expected, so launch will move to March 17. Everything else is on track.
 >
 > **Task:** Draft an email from me (project lead) to the client's head of operations explaining the new date.
 >
@@ -71,7 +73,7 @@ And here is the same request using the framework:
 >
 > **Format:** Under 150 words. Short paragraphs. Subject line first.
 >
-> **Constraints:** Do not blame the security team. Do not apologise more than once. End with a clear next step: a 15-minute call this week.
+> **Constraints:** Do not blame the security team. Do not apologize more than once. End with a clear next step: a 15-minute call this week.
 
 The second prompt takes about a minute longer to write. In return, the first draft is usually close to sendable, and you spend your time adjusting tone rather than rewriting from scratch.
 
@@ -90,7 +92,7 @@ That third question is underrated. Asking the model what it needs often reveals 
 
 If you need a particular voice, such as the style of your company newsletter, show an example rather than describing it. Paste one or two short samples and say "Match the tone and structure of these examples." Models are much better at imitating a concrete sample than at interpreting adjectives like "punchy" or "professional but warm".
 
-Be careful to strip personal or confidential information from examples before you paste them, and follow your organisation's rules about which tools are approved for which kinds of data.
+Be careful to strip personal or confidential information from examples before you paste them, and follow your organization's rules about which tools are approved for which kinds of data.
 
 ## Save prompts you reuse
 
@@ -98,7 +100,7 @@ If you write the same kind of thing every week, such as status updates, meeting 
 
 A reusable template might look like this:
 
-> Summarise the meeting notes below for people who missed the meeting.
+> Summarize the meeting notes below for people who missed the meeting.
 > Format: three sections – Decisions, Action items (owner and due date), Open questions.
 > Keep it under 200 words. If an owner or date is missing, write [UNASSIGNED].
 >

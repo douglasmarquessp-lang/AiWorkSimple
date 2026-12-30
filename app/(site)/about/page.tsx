@@ -42,10 +42,17 @@ export default function AboutPage() {
           <strong>Articles and how-to guides</strong> on building realistic AI workflows. Browse them on the{' '}
           <Link href="/articles">articles page</Link>.
         </li>
-        <li>
-          <strong>A free newsletter</strong> with practical tips. You can unsubscribe at any time.
-        </li>
       </ul>
+
+      <h2>How our content is made</h2>
+      <p>
+        We use AI tools to help research, draft and edit what we publish. {SITE_OWNER} reviews every guide and article
+        before it goes live and is responsible for the final version.
+      </p>
+      <p>
+        Our comparisons are based mainly on public information, such as each vendor&apos;s product, pricing and help
+        pages. When we describe results from our own testing, we say so on the page.
+      </p>
 
       <h2>How we evaluate tools</h2>
       <p>When we compare tools we look at the same handful of questions every time:</p>
@@ -63,10 +70,10 @@ export default function AboutPage() {
 
       <h2>How we make money</h2>
       <p>
-        AIWorkSimple is free to read. Some links on the site are affiliate links, which means we may earn a
+        AIWorkSimple is free to read. Some links on the site may be affiliate links, which means we may earn a
         commission if you buy through them, at no extra cost to you. Commissions never decide whether a tool is
         included or how it is described. Read the full <Link href="/affiliate-disclosure">affiliate disclosure</Link>{' '}
-        for details.
+        for details. We also plan to show ads. Advertisers will have no say in what we write.
       </p>
 
       <h2>Get in touch</h2>

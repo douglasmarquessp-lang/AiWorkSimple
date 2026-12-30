@@ -5,28 +5,35 @@ import { absoluteUrl, formatDate, SITE_NAME } from '@/lib/site';
 import { LocalArticleBody } from '@/components/local-article-body';
 import { getLocalArticle, localArticles } from '@/lib/articles';
 import { readingTime, countWords, type LocalArticle } from '@/lib/local-articles';
-import { pageMetadata } from '@/lib/seo';
+import { DEFAULT_OG_IMAGE, pageMetadata } from '@/lib/seo';
 
 interface ArticlePageProps {
   params: Promise<{ slug: string }>;
 }
 
-export const dynamicParams = false;
+/** Articles published in the panel appear without a new deploy. */
+export const dynamicParams = true;
+export const revalidate = 300;
 
-export function generateStaticParams() {
-  return localArticles().map((a) => ({ slug: a.slug }));
+export async function generateStaticParams() {
+  return (await localArticles()).map((a) => ({ slug: a.slug }));
+}
+
+/** Social networks do not show SVG files, so those articles use the default image. */
+function socialImage(article: LocalArticle): string | undefined {
+  return article.image?.endsWith('.svg') ? undefined : article.image;
 }
 
 export async function generateMetadata({ params }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
-  const article = getLocalArticle(slug);
+  const article = await getLocalArticle(slug);
   if (!article) return {};
   return pageMetadata({
     title: article.metaTitle || article.title,
     description: article.description,
     path: `/articles/${article.slug}`,
     type: 'article',
-    image: article.image,
+    image: socialImage(article),
     publishedTime: article.publishedAt,
     modifiedTime: article.updatedAt ?? article.publishedAt,
   });
@@ -45,7 +52,7 @@ function LocalArticleView({ article }: { article: LocalArticle }) {
     publisher: { '@type': 'Organization', name: SITE_NAME, url: absoluteUrl('/') },
     mainEntityOfPage: url,
     wordCount: countWords(article.body),
-    ...(article.image ? { image: absoluteUrl(article.image) } : {}),
+    image: absoluteUrl(socialImage(article) ?? DEFAULT_OG_IMAGE),
   };
 
   return (
@@ -80,7 +87,7 @@ function LocalArticleView({ article }: { article: LocalArticle }) {
 
       {article.image ? (
         <div className="mt-8 overflow-hidden rounded-2xl border border-border">
-          <img src={article.image} alt="" className="h-auto w-full" />
+          <img src={article.image} alt={article.imageAlt ?? ''} className="h-auto w-full" />
         </div>
       ) : null}
 
@@ -112,7 +119,7 @@ function LocalArticleView({ article }: { article: LocalArticle }) {
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
-  const article = getLocalArticle(slug);
+  const article = await getLocalArticle(slug);
   if (!article) notFound();
   return <LocalArticleView article={article} />;
 }

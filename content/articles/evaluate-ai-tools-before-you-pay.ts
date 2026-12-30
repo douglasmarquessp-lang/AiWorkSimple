@@ -12,10 +12,13 @@ const article: LocalArticle = {
   author: SITE_OWNER,
   publishedAt: '2026-12-21',
   updatedAt: '2026-12-30',
+  keyword: 'evaluate AI tool',
+  image: '/articles/evaluate-ai-tool-checklist.svg',
+  imageAlt: 'Checklist with seven checks before paying for an AI tool: job, real tasks, accuracy, data terms, cost, exit and support',
   body: `
 There is no shortage of AI tools promising to save you hours every week. Some of them will. Many will end up as another forgotten subscription. The difference usually is not the technology. It is whether the tool fits a real, recurring task in your work, at a price that makes sense, without creating new risks.
 
-This checklist helps you make that call during a free plan or trial, before you commit money. It takes a few hours spread over a week or two, which is far less than the time you would spend on a tool that does not stick.
+This checklist helps you evaluate an AI tool during a free plan or trial, before you commit money. It takes a few hours spread over a week or two, which is far less than the time you would spend on a tool that does not stick.
 
 ## 1. Define the job before you look at features
 
@@ -54,7 +57,7 @@ Tools that show their sources, let you review before anything is sent, or make i
 
 This step is easy to skip and important not to. Before putting work data into any AI tool, find answers to these questions in the vendor's privacy policy, terms or trust center:
 
-- **Is my data used to train models?** Many business plans exclude this by default; some consumer plans do not. Check whether there is a setting to opt out.
+- **Is my data used to train models?** Business plans often exclude this by default, while consumer versions may use your chats unless you turn it off. The consumer group Which? explains [where to find that setting](https://www.which.co.uk/news/article/how-to-stop-ai-chatbots-from-using-your-data-ahT288p5wtTr) in the main assistants.
 - **Where is data stored and for how long?** This matters for regulations such as the GDPR, LGPD or industry rules.
 - **Who at the vendor can access it?** Look for clear statements about access controls.
 - **Which certifications does it have?** Security reports and certifications such as SOC 2 or ISO 27001 are common for business tools.
@@ -73,7 +76,16 @@ Estimate what you would pay in a typical month, not the cheapest month:
 - Which features you tested are on the plan you are considering? Trials often include premium features that the cheaper plans do not.
 - What happens if you exceed limits: are you blocked, throttled or charged more?
 
-Then compare that cost with the time you measured in step 2. A tool that costs a little and saves a few hours a month is easy to justify. A tool that costs a lot and saves time only in theory is not.
+Here is a worked example with real prices. Otter.ai, a meeting transcription tool, lists its Business plan at $30 per user a month, or $19.99 per user a month billed annually. For a team of four:
+
+| Option | Cost | What you commit to |
+| --- | --- | --- |
+| Monthly billing | $120 a month | One month at a time |
+| Annual billing | $959.52 a year, about $80 a month | The full year up front |
+
+Prices checked December 30, 2026, before tax and promotions. The annual plan is cheaper only if you keep the tool for eight months or more, because eight months of monthly billing already costs $960. If you have not finished your trial, pay monthly for the first month or two.
+
+Now compare the cost with the time you measured in step 2. A tool that costs a little and saves a few hours a month is easy to justify. A tool that costs a lot and saves time only in theory is not.
 
 ## 6. Check integrations and lock-in
 
@@ -104,6 +116,18 @@ After your trial, score each tool from 1 to 5 on these points:
 | Integrations | Works where you already work |
 | Support and stability | Responsive support, steady updates |
 
+Here is a filled-in example for an imaginary trial of two meeting tools:
+
+| Criterion | Weight | Tool A | Tool B |
+| --- | --- | --- | --- |
+| Real-task results | 3 | 4 | 5 |
+| Data and privacy | 3 | 5 | 2 |
+| Cost | 2 | 3 | 4 |
+| Integrations | 2 | 4 | 4 |
+| Total out of 50 | | 41 | 37 |
+
+Multiply each score by its weight and add them up. Tool B gave the better output, but Tool A wins because the team handles client data and gave privacy a high weight. Set the weights before the trial, so a slick demo does not change them.
+
 Weight the criteria by what matters most to you. Data and privacy may be non-negotiable for client work, while cost may matter most for a solo freelancer.
 
 ## A note on our own recommendations
@@ -113,6 +137,11 @@ We publish comparisons of AI tools, and some links on this site may be affiliate
 ## Final thought
 
 The best AI tool is the one you still use three months from now because it reliably removes a specific piece of work from your week. A short, structured trial is the cheapest way to find it. If you need help with the testing itself, our guide to [writing better AI prompts](/articles/write-better-ai-prompts-for-work) will help you get a fair result from every tool you try.
+
+## Sources
+
+- [Otter.ai pricing](https://otter.ai/pricing)
+- Which?: [How to stop AI chatbots from using your data](https://www.which.co.uk/news/article/how-to-stop-ai-chatbots-from-using-your-data-ahT288p5wtTr)
 `,
 };
 

@@ -2,6 +2,8 @@ import HomePage from '@/components/home-page';
 import { LatestArticles } from '@/components/latest-articles';
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL, absoluteUrl } from '@/lib/site';
 
+export const revalidate = 300;
+
 const jsonLd = [
   {
     '@context': 'https://schema.org',

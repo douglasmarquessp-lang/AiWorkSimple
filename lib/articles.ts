@@ -1,4 +1,4 @@
-import { LOCAL_ARTICLES } from '@/content/articles';
+import { liveArticles } from '@/lib/cms/articles';
 import { type LocalArticle, publishedLocalArticles, readingTime } from '@/lib/local-articles';
 
 /** Shape used by article cards and listings. */
@@ -11,15 +11,16 @@ export interface ArticleSummary {
   publishedAt?: string;
   readingTime: number;
   image?: string;
+  imageAlt?: string;
 }
 
-/** Published articles from content/articles, newest first. */
-export function localArticles(): LocalArticle[] {
-  return publishedLocalArticles(LOCAL_ARTICLES);
+/** Published articles (repository plus the panel), newest first. */
+export async function localArticles(): Promise<LocalArticle[]> {
+  return publishedLocalArticles(await liveArticles());
 }
 
-export function getLocalArticle(slug: string): LocalArticle | undefined {
-  return localArticles().find((a) => a.slug === slug);
+export async function getLocalArticle(slug: string): Promise<LocalArticle | undefined> {
+  return (await localArticles()).find((a) => a.slug === slug);
 }
 
 export function toSummary(a: LocalArticle): ArticleSummary {
@@ -32,15 +33,19 @@ export function toSummary(a: LocalArticle): ArticleSummary {
     publishedAt: a.publishedAt,
     readingTime: readingTime(a.body),
     image: a.image,
+    imageAlt: a.imageAlt,
   };
 }
 
-export function getArticlePage(page: number, pageSize: number): { items: ArticleSummary[]; total: number } {
-  const all = localArticles();
+export async function getArticlePage(
+  page: number,
+  pageSize: number,
+): Promise<{ items: ArticleSummary[]; total: number }> {
+  const all = await localArticles();
   const start = (page - 1) * pageSize;
   return { items: all.slice(start, start + pageSize).map(toSummary), total: all.length };
 }
 
-export function getLatestArticles(limit: number): ArticleSummary[] {
-  return localArticles().slice(0, limit).map(toSummary);
+export async function getLatestArticles(limit: number): Promise<ArticleSummary[]> {
+  return (await localArticles()).slice(0, limit).map(toSummary);
 }

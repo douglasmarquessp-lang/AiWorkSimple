@@ -12,10 +12,15 @@ const article: LocalArticle = {
   author: SITE_OWNER,
   publishedAt: '2026-12-21',
   updatedAt: '2026-12-30',
+  keyword: 'AI prompts for work',
+  image: '/articles/ai-prompt-framework.svg',
+  imageAlt: 'Diagram of the five parts of a work prompt: context, task, audience, format and constraints, leading to a better draft',
   body: `
 Most disappointing AI output has the same cause: the request was too vague. When you ask an AI assistant to "write an email about the project delay", it has to guess who the email is for, what the delay is, how formal to be and what you want the reader to do next. It fills those gaps with safe, generic choices, and you get a safe, generic email.
 
-The good news is that you do not need special tricks or secret phrases to get better results. You need to give the model the same information you would give a capable new colleague. This guide walks through a simple framework you can use with any assistant, including ChatGPT, Claude, Gemini or Copilot.
+The good news is that you do not need special tricks or secret phrases to get better results. You need to give the model the same information you would give a capable new colleague. This guide walks through a simple framework for writing AI prompts for work. You can use it with any assistant, including ChatGPT, Claude, Gemini or Copilot.
+
+The idea matches what the vendors recommend. OpenAI's own [prompting guide for ChatGPT](https://help.openai.com/en/articles/10032626-prompt-engineering-for-chatgpt) says to be clear and specific, give enough context, and refine the prompt after you see the first answer.
 
 ## The five-part prompt framework
 
@@ -77,6 +82,32 @@ And here is the same request using the framework:
 
 The second prompt takes about a minute longer to write. In return, the first draft is usually close to sendable, and you spend your time adjusting tone rather than rewriting from scratch.
 
+## A second example: messy notes into an update
+
+The framework also works when the source is messy. The notes below are invented for illustration.
+
+> **Context:** These are my raw notes from today's project meeting: "Ana finished supplier list. Two quotes in, third late. Budget ok?? Need decision on packaging by Friday. Leo off next week."
+>
+> **Task:** Turn them into a status update.
+>
+> **Audience:** My manager, who reads updates on her phone.
+>
+> **Format:** Three short bullets: done, at risk, decision needed.
+>
+> **Constraints:** Use only what is in the notes. If something is unclear, list it as a question for me instead of guessing.
+
+A good answer to this prompt has three bullets plus at least one question: is the budget confirmed or not? If the assistant writes "the budget is on track", it guessed. That is your cue to correct it, and a reason to keep the last constraint in your saved version.
+
+| What went wrong | Which part was missing |
+| --- | --- |
+| The tone is too formal or too casual | Audience |
+| The answer is far too long | Format |
+| It includes facts you never gave it | Constraints |
+| It is correct but useless | Context |
+| It covers three topics at once | Task |
+
+Use this table in reverse. When an answer disappoints you, find the row that matches and fix only that part of the prompt.
+
 ## Iterate instead of starting over
 
 Treat the first answer as a draft, not a verdict. Specific follow-up instructions work better than starting a new chat:
@@ -90,7 +121,7 @@ That third question is underrated. Asking the model what it needs often reveals 
 
 ## Give examples when style matters
 
-If you need a particular voice, such as the style of your company newsletter, show an example rather than describing it. Paste one or two short samples and say "Match the tone and structure of these examples." Models are much better at imitating a concrete sample than at interpreting adjectives like "punchy" or "professional but warm".
+If you need a particular voice, such as the style of your company newsletter, show an example rather than describing it. Paste one or two short samples and say "Match the tone and structure of these examples." Models are usually better at imitating a concrete sample than at interpreting adjectives like "punchy" or "professional but warm". OpenAI's [prompt best practices](https://help.openai.com/en/articles/6654000) make the same point: show the output format you want through examples.
 
 Be careful to strip personal or confidential information from examples before you paste them, and follow your organization's rules about which tools are approved for which kinds of data.
 
@@ -129,6 +160,11 @@ Before you press enter on an important prompt, ask yourself:
 ## Where to go next
 
 Better prompts make every AI tool more useful, but the right tool still matters. If you are deciding which assistant to use for writing, our [AI writing tools comparison](/resources/ai-writing) covers the main options and their trade-offs. And once you have a prompt you use every week, you may be ready to [build your first simple AI workflow](/articles/build-your-first-ai-workflow).
+
+## Sources
+
+- OpenAI Help Center: [Prompt engineering best practices for ChatGPT](https://help.openai.com/en/articles/10032626-prompt-engineering-for-chatgpt)
+- OpenAI Help Center: [Best practices for prompt engineering](https://help.openai.com/en/articles/6654000)
 `,
 };
 

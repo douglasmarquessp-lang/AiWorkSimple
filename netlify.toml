@@ -7,6 +7,10 @@
   # Used at build time for canonical URLs, Open Graph and the sitemap.
   NEXT_PUBLIC_SITE_URL = "https://aiworksimple.com"
 
+# Keeps the panel's data on the live site apart from the one used by previews.
+[context.production.environment]
+  NEXT_PUBLIC_DEPLOY_CONTEXT = "production"
+
 # Previews also build the draft pressels, as they did before.
 [context.deploy-preview.environment]
   SHOW_DRAFT_PRESSELS = "true"

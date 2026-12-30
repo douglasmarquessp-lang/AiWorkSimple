@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { getLatestArticles } from '@/lib/articles';
 
-export function LatestArticles() {
-  const articles = getLatestArticles(3);
+export async function LatestArticles() {
+  const articles = await getLatestArticles(3);
 
   if (articles.length === 0) {
     return null;

@@ -3,7 +3,9 @@ import { localArticles } from '@/lib/articles';
 import { RESOURCE_CATEGORIES } from '@/lib/resources';
 import { LEGAL_LAST_UPDATED, SITE_URL } from '@/lib/site';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export const revalidate = 300;
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
   const legalDate = new Date(LEGAL_LAST_UPDATED);
 
@@ -25,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  for (const a of localArticles()) {
+  for (const a of await localArticles()) {
     entries.push({
       url: `${SITE_URL}/articles/${a.slug}`,
       lastModified: new Date(a.updatedAt ?? a.publishedAt),

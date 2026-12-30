@@ -19,6 +19,8 @@ export interface ResourceTool {
   bestFor: string;
   freePlan: string;
   pricing: string;
+  /** Official pricing page. `checked` is the ISO date of the copy the price text came from, when known. */
+  pricingSource?: { url: string; checked?: string };
   summary: string;
   pros: string[];
   cons: string[];
@@ -87,7 +89,8 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         url: 'https://claude.ai/',
         bestFor: 'Long documents, careful editing and natural-sounding prose',
         freePlan: 'Yes',
-        pricing: 'Free plan; paid individual and team plans with higher usage limits.',
+        pricing: 'Free plan; Pro $20 per month ($17 billed annually); Max $100 and Ultra $200 per month; Team from $25 per seat per month ($20 billed annually).',
+        pricingSource: { url: 'https://claude.com/pricing', checked: '2026-12-30' },
         summary:
           'A general-purpose assistant that many writers like for long-form work. It handles long inputs well, which makes it useful for summarizing and editing large documents or keeping a consistent voice across a long piece.',
         pros: [
@@ -106,7 +109,8 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         url: 'https://www.grammarly.com/',
         bestFor: 'Polishing text inside the apps you already use',
         freePlan: 'Yes',
-        pricing: 'Free plan for core corrections; paid plans add generative AI, tone and clarity suggestions.',
+        pricing: 'Free plan; Pro from $12 per month; Enterprise by quote.',
+        pricingSource: { url: 'https://www.grammarly.com/plans', checked: '2026-12-30' },
         summary:
           'Grammarly works as a browser extension and desktop app, so suggestions appear in email, documents and chat without copying and pasting. Its generative features can draft or rewrite a paragraph in place.',
         pros: [
@@ -125,7 +129,8 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         url: 'https://www.jasper.ai/',
         bestFor: 'Marketing teams that need on-brand copy at volume',
         freePlan: 'Free trial',
-        pricing: 'Paid plans aimed at marketers and teams; check the site for the current trial.',
+        pricing: 'Pro $69 per month ($59 billed annually) with a 7-day free trial; Business by quote.',
+        pricingSource: { url: 'https://www.jasper.ai/pricing', checked: '2026-12-30' },
         summary:
           'Jasper is built for marketing content. Brand voice settings, templates and campaign workflows help teams produce consistent copy across channels, rather than one-off answers in a chat window.',
         pros: [
@@ -179,7 +184,8 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         url: 'https://www.notion.com/product/ai',
         bestFor: 'Teams that keep notes, docs and wikis in Notion',
         freePlan: 'Limited trial',
-        pricing: 'AI features are included in some paid Notion plans; free workspaces get limited access.',
+        pricing: 'Limited AI trial on Free and Plus; AI is included in the Business plan at $20 per member per month.',
+        pricingSource: { url: 'https://www.notion.com/pricing', checked: '2026-12-30' },
         summary:
           'Notion AI can summarize pages, draft documents, fill database properties and answer questions using the content in your workspace. It is most valuable when your team already documents its work in Notion.',
         pros: [
@@ -235,8 +241,9 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         vendor: 'Otter.ai',
         url: 'https://otter.ai/',
         bestFor: 'Meeting transcription and searchable notes',
-        freePlan: 'Yes',
-        pricing: 'Free plan with monthly limits; paid plans add more minutes and team features.',
+        freePlan: 'Yes (300 minutes a month)',
+        pricing: 'Free plan; Pro $16.99 per user per month ($8.33 billed annually); Business $30 ($19.99 billed annually).',
+        pricingSource: { url: 'https://otter.ai/pricing', checked: '2026-12-30' },
         summary:
           'Otter joins your video calls, transcribes them and produces summaries and action items. It works across common meeting platforms, so it is a good choice if your team uses more than one.',
         pros: [
@@ -289,8 +296,9 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         vendor: 'Zapier',
         url: 'https://zapier.com/',
         bestFor: 'Non-technical users who want the widest app coverage',
-        freePlan: 'Yes',
-        pricing: 'Free plan with limited tasks; paid plans priced by task volume and features.',
+        freePlan: 'Yes (100 tasks a month)',
+        pricing: 'Free plan with two-step workflows only; Professional from $19.99 and Team from $69 per month, billed annually.',
+        pricingSource: { url: 'https://zapier.com/pricing', checked: '2026-12-30' },
         summary:
           'Zapier connects thousands of apps through simple trigger-and-action workflows called Zaps. Built-in AI features help you describe a workflow in plain language and add AI steps for summarizing or categorizing data.',
         pros: [
@@ -308,8 +316,9 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         vendor: 'Make',
         url: 'https://www.make.com/',
         bestFor: 'Visual thinkers building multi-step scenarios',
-        freePlan: 'Yes',
-        pricing: 'Free plan with limited operations; paid plans priced by operations.',
+        freePlan: 'Yes (1,000 credits a month)',
+        pricing: 'Free plan with 1,000 credits a month; paid Core, Pro and Teams plans priced by credits.',
+        pricingSource: { url: 'https://www.make.com/en/pricing', checked: '2026-12-09' },
         summary:
           'Make (formerly Integromat) uses a visual canvas where you can see data flow between steps. It handles branching, loops and data transformation well, and often costs less than Zapier for complex workflows.',
         pros: [
@@ -328,7 +337,8 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         url: 'https://n8n.io/',
         bestFor: 'Technical teams that want control or self-hosting',
         freePlan: 'Self-hosted community edition',
-        pricing: 'Self-hosted community edition is free; paid cloud and enterprise plans available.',
+        pricing: 'Self-hosted community edition is free; cloud Starter €20 and Pro €50 per month, billed annually, with a free trial.',
+        pricingSource: { url: 'https://n8n.io/pricing/', checked: '2026-12-30' },
         summary:
           'n8n is a workflow automation tool with a source-available license that you can self-host. It is popular for building AI agent workflows because it combines a visual editor with code nodes and flexible AI integrations.',
         pros: [
@@ -400,8 +410,9 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         vendor: 'HubSpot',
         url: 'https://www.hubspot.com/products/artificial-intelligence',
         bestFor: 'Small businesses wanting CRM, email and AI in one place',
-        freePlan: 'Yes (free CRM tools)',
-        pricing: 'Free tools available; paid Starter, Professional and Enterprise tiers.',
+        freePlan: 'Yes (up to 2 users)',
+        pricing: 'Free tools for up to 2 users; paid Starter, Professional and Enterprise tiers. Professional and Enterprise add a one-time onboarding fee.',
+        pricingSource: { url: 'https://www.hubspot.com/pricing/marketing', checked: '2026-12-30' },
         summary:
           'HubSpot combines CRM, email marketing and content tools, with AI features (Breeze) for drafting emails, summarizing contact records and building content. It suits teams that want their marketing data in one system.',
         pros: [
@@ -420,7 +431,8 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         url: 'https://www.semrush.com/',
         bestFor: 'SEO and competitive research',
         freePlan: 'Limited free account',
-        pricing: 'Paid subscriptions with add-ons; a limited free account and trials are available.',
+        pricing: 'SEO plan $139 per month ($117.33 billed annually); bundles with AI search tools from $199 per month.',
+        pricingSource: { url: 'https://www.semrush.com/prices/' },
         summary:
           'Semrush is a research suite for SEO, paid search and content marketing. It shows what keywords competitors rank for and where the opportunities are, and includes AI-assisted content tools.',
         pros: [
@@ -439,7 +451,8 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         url: 'https://www.copy.ai/',
         bestFor: 'Repeatable go-to-market copy workflows',
         freePlan: 'None listed',
-        pricing: 'Paid plans only on the pricing page: Chat from $29 per month ($24 billed annually); Growth from $1,000 per month. Checked December 30, 2026.',
+        pricing: 'No free plan on the pricing page. Chat $29 per month ($24 billed annually); Growth from $1,000 per month.',
+        pricingSource: { url: 'https://www.copy.ai/prices', checked: '2026-12-30' },
         summary:
           'Copy.ai focuses on marketing and sales copy, with workflows that turn inputs (a product page, a prospect list) into outputs (ad variations, outreach emails) in a repeatable way.',
         pros: [
@@ -550,7 +563,8 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         url: 'https://elicit.com/',
         bestFor: 'Literature reviews and academic research',
         freePlan: 'Yes (basic)',
-        pricing: 'Basic free plan; paid plans for heavier use and advanced features.',
+        pricing: 'Basic free plan; paid plans start with Plus at $11 per month.',
+        pricingSource: { url: 'https://elicit.com/pricing', checked: '2026-12-30' },
         summary:
           'Elicit searches academic papers, summarizes findings and extracts data such as sample size or methodology into a table. It speeds up the early stages of a literature review.',
         pros: [
@@ -680,7 +694,8 @@ export const RESOURCE_CATEGORIES: ResourceCategory[] = [
         url: 'https://www.figma.com/',
         bestFor: 'Interface design, prototypes and design collaboration',
         freePlan: 'Yes',
-        pricing: 'Free starter plan; paid plans for professional and organization use, with AI features.',
+        pricing: 'Free starter plan; Professional $15 per editor per month ($12 billed annually); Organization $45 per editor, billed annually.',
+        pricingSource: { url: 'https://www.figma.com/pricing/' },
         summary:
           'Figma is the standard tool for designing websites and apps. Its AI features help generate first drafts of layouts, rename layers, create content and turn designs into prototypes faster.',
         pros: [

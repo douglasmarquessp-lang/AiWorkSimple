@@ -193,6 +193,20 @@ export default async function ResourceCategoryPage({ params }: Props) {
 
                 <p className="mt-6 rounded-xl bg-muted/50 px-4 py-3 text-sm text-muted-foreground">
                   <span className="font-medium text-foreground">Pricing:</span> {tool.pricing}
+                  {tool.pricingSource ? (
+                    <span className="mt-1 block">
+                      Source:{' '}
+                      <a
+                        href={tool.pricingSource.url}
+                        target="_blank"
+                        rel="nofollow noopener noreferrer"
+                        className="font-medium text-primary underline underline-offset-2"
+                      >
+                        {tool.name} pricing page
+                      </a>
+                      {tool.pricingSource.checked ? `, checked ${formatDate(tool.pricingSource.checked)}` : null}
+                    </span>
+                  ) : null}
                 </p>
               </section>
             );

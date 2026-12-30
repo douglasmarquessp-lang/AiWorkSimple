@@ -21,6 +21,12 @@ export interface LocalArticle {
   updatedAt?: string;
   /** Optional absolute or root-relative image URL for cards and Open Graph. */
   image?: string;
+  /** Text alternative for `image`. */
+  imageAlt?: string;
+  /** Main search phrase, used by the panel's SEO score. */
+  keyword?: string;
+  /** Repository drafts only show in the panel until the owner publishes them. */
+  status?: 'draft';
   /** Article body in GitHub-flavored Markdown. */
   body: string;
 }

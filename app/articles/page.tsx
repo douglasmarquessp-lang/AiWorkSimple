@@ -22,7 +22,7 @@ export default async function ArticlesPage({ searchParams }: ArticlesPageProps) 
   const rawPage = Number.parseInt(params.page ?? '1', 10);
   const page = Number.isFinite(rawPage) && rawPage >= 1 ? rawPage : 1;
 
-  const { items: articles, total } = getArticlePage(page, PAGE_SIZE);
+  const { items: articles, total } = await getArticlePage(page, PAGE_SIZE);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
